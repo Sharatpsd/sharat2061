@@ -1,6 +1,8 @@
 import { research } from "@/data/content";
 import bite960 from "@/assets/img/bite-960.webp";
 import bite1600 from "@/assets/img/bite-1600.webp";
+import dairy960 from "@/assets/img/dairy-960.webp";
+import dairy1600 from "@/assets/img/dairy-1600.webp";
 
 function BrowserChrome({ url, children }: { url: string; children: React.ReactNode }) {
   return (
@@ -31,6 +33,24 @@ export function BiteVisual() {
         loading="lazy"
         decoding="async"
         alt="Bite food delivery app home page with restaurant listings"
+      />
+    </BrowserChrome>
+  );
+}
+
+export function DairyVisual() {
+  return (
+    <BrowserChrome url="dailydairyshop-3.onrender.com">
+      <img
+        className="dairy-shot"
+        src={dairy1600}
+        srcSet={`${dairy960} 960w, ${dairy1600} 1600w`}
+        sizes="(max-width: 960px) 92vw, 55vw"
+        width={1600}
+        height={747}
+        loading="lazy"
+        decoding="async"
+        alt="Daily Dairy Shop home page with a fresh dairy hero banner"
       />
     </BrowserChrome>
   );
@@ -109,7 +129,7 @@ export function ErpVisual() {
       </svg>
       <div className="erp-core">
         <span className="erp-core-label">Odoo ERP</span>
-        <span className="erp-core-sub">Whole company</span>
+        <span className="erp-core-sub">In production</span>
       </div>
       {modules.map((m, i) => (
         <span key={m.label} className="erp-node" style={{ left: `${m.x}%`, top: `${m.y}%`, ["--i" as string]: i }}>
@@ -121,7 +141,7 @@ export function ErpVisual() {
           <rect x="5" y="11" width="14" height="9" rx="2" />
           <path d="M8 11V8a4 4 0 0 1 8 0v3" />
         </svg>
-        Private work · illustration only
+        Code is private · illustration
       </span>
     </div>
   );

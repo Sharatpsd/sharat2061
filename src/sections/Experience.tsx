@@ -48,7 +48,7 @@ export function Experience() {
               label="Career journey"
               id="experience-title"
               title="From Django projects to company-wide ERP."
-              lede="I started with Python and Django at Robo Tech Valley. Today I work on ERP at Betopia Group."
+              lede="I started with Python and Django. Today I work on ERP for a whole company."
             />
 
           </div>

@@ -1,23 +1,21 @@
 // Single source of truth for every fact shown on the site.
 // Everything here is verified by Sharat; do not add metrics, titles or claims
-// that are not confirmed.
+// that are not confirmed. No employer or client names for ERP work.
 
 export const profile = {
   name: "Sharat Acharja Mugdho",
   firstName: "Sharat",
-  title: "Junior Software Engineer",
-  specialty: "ERP Specialist",
-  organization: "Betopia Group",
-  organizationUrl: "https://betopiagroup.com/",
-  department: "ERP Team · IT & Infrastructure",
+  title: "Software Engineer",
+  specialty: "ERP",
   location: "Gulshan 1, Dhaka",
   country: "Bangladesh",
-  tagline: "I build and customize Odoo ERP for real companies: HR, accounting, sales, inventory, manufacturing and more.",
+  tagline: "Give me a messy business problem and I will turn it into software that just works. ERP is my day job, but I am happy in any stack.",
   email: "sharatacharjee6@gmail.com",
   links: {
     github: "https://github.com/Sharatpsd",
     linkedin: "https://www.linkedin.com/in/sharat-acharjya/",
     resume: "/Sharat_Acharja_Mugdho_Resume.pdf",
+    workList: "https://drive.google.com/file/d/1Hyg3vGnoQ21SS6z1cKgoTUoz00z2T0vW/view?usp=sharing",
   },
 } as const;
 
@@ -31,26 +29,25 @@ export const nav = [
 ] as const;
 
 export const about = {
-  statement:
-    "I build software that companies use every day. Today, that means the ERP system for all of Betopia Group.",
+  statement: "Give me a problem and I will find a way to turn it into working software.",
   paragraphs: [
-    "I am a software engineer and Odoo ERP specialist at Betopia Group. I handle the HRMS for the whole company and work across all core modules: Accounting, Sales, Inventory, Purchase, Manufacturing and Procurement.",
-    "I started with web projects in Python and Django at Robo Tech Valley. Now I work in-house, building new features and improving the systems our teams rely on.",
-    "I write Python every day and I am comfortable with JavaScript frameworks like React. I also work well with AI coding agents such as Claude and Codex, which help me plan, build and test faster.",
-    "I hold a B.Sc. in Computer Science & Engineering from Green University of Bangladesh (2026).",
+    "I am a software engineer from Dhaka. My day job is Odoo ERP: I look after HR for a whole company and work across accounting, sales, purchase and more, with real people relying on it every day.",
+    "I started out writing Python and Django APIs and small web apps. ERP taught me to be careful, because when something breaks, somebody's salary or invoice is wrong.",
+    "I don't think of myself as an ERP-only person. If a problem needs a web app, an API, a dashboard or a small script, I will build it. I also use AI coding agents a lot, because they make me faster, and I read every line before it ships.",
+    "B.Sc. in Computer Science & Engineering, Green University of Bangladesh, 2026.",
   ],
   principles: [
     {
-      title: "Understand the need first",
-      body: "I learn how people work before I write any code.",
+      title: "Understand the problem first",
+      body: "I talk to the people who use it before I write anything.",
     },
     {
-      title: "Keep it clean and simple",
-      body: "Clear data, clear logic, and code that is easy to change.",
+      title: "Keep it simple",
+      body: "Clear data, clear logic, and code that is easy to change later.",
     },
     {
-      title: "Build to last",
-      body: "Software that keeps working well long after launch.",
+      title: "Build it to last",
+      body: "Software that still works well long after launch.",
     },
   ],
 };
@@ -64,7 +61,7 @@ export const erp = {
     { name: "Manufacturing (MRP)", short: "MRP", body: "Bills of materials, work orders and production." },
     { name: "Procurement", short: "Procurement", body: "Requisitions, approvals and procurement KPIs." },
   ],
-  customization: "I also customize any module: new fields, screens, reports, workflows and integrations.",
+  customization: "Need something Odoo does not do out of the box? I build that too: new screens, reports, workflows and integrations.",
 };
 
 export type Role = {
@@ -82,13 +79,12 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    company: "Betopia Group",
-    companyUrl: "https://betopiagroup.com/",
+    company: "In-house ERP team",
     role: "Junior Software Engineer",
-    unit: "ERP Team",
+    unit: "Dhaka",
     period: "15 October 2026 – Present",
     current: true,
-    summary: "Promoted to Junior Software Engineer. I handle the HRMS for the whole company and work across all core Odoo modules.",
+    summary: "Promoted to Junior Software Engineer. I look after HR for the whole company and work across the other core Odoo modules.",
     points: [
       "Company-wide HRMS on Odoo",
       "Accounting & Invoicing",
@@ -102,12 +98,11 @@ export const experience: Role[] = [
     tags: ["Odoo", "Python", "XML", "OWL", "PostgreSQL"],
   },
   {
-    company: "Betopia Group",
-    companyUrl: "https://betopiagroup.com/",
-    role: "Trainee",
-    unit: "ERP Team",
+    company: "In-house ERP team",
+    role: "Odoo ERP Trainee",
+    unit: "Dhaka",
     period: "15 July 2026 – 14 October 2026",
-    summary: "Joined the ERP team and worked on Odoo modules for company use.",
+    summary: "Joined the ERP team and started building Odoo modules for everyday company use.",
     tags: ["Odoo", "Python", "PostgreSQL"],
   },
   {
@@ -116,7 +111,7 @@ export const experience: Role[] = [
     role: "Python & Django",
     unit: "Full-time",
     period: "January 2026 – June 2026",
-    summary: "Built web projects with Python and Django.",
+    summary: "Built web projects and REST APIs with Python and Django.",
     tags: ["Python", "Django", "Django REST Framework", "PostgreSQL"],
   },
   {
@@ -124,7 +119,7 @@ export const experience: Role[] = [
     companyUrl: "https://www.robotechvalley.com/",
     role: "Internship",
     period: "November 2025 – December 2025",
-    summary: "Started my career with backend work in Python and Django.",
+    summary: "Where it started: backend work in Python and Django.",
     tags: ["Python", "Django", "DRF"],
     link: {
       label: "Internship certificate",
@@ -194,17 +189,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "bite",
+    id: "erp",
     index: "01",
+    kind: "Production work",
+    title: "ERP automation people actually use",
+    description:
+      "Things I built for a real company's ERP to replace spreadsheets and manual steps. The code is private, so here is what it does instead.",
+    stack: ["Odoo 19", "Python", "OWL", "XML", "PostgreSQL"],
+    contributions: [
+      "Final settlement for people who leave: calculated automatically, with a printable bill. It used to be Excel.",
+      "Cheque register with a visual print designer and amount in words",
+      "Salary and tax certificates that employees request themselves",
+      "Birthday and anniversary greetings that send themselves",
+      "Leave, attendance and payroll reports, plus supervisor dashboards",
+      "A full procurement flow and management dashboards for a client ERP",
+    ],
+    links: [{ label: "See the full work list", href: profile.links.workList }],
+    note: "Source code, screenshots and business data stay private.",
+  },
+  {
+    id: "bite",
+    index: "02",
     kind: "Full-stack web app",
     title: "Bite — Food Delivery App",
     description:
-      "A full-stack food delivery app built with Django REST Framework and React, made for the Bangladesh market.",
+      "A food delivery app built with Django REST Framework and React, made for the Bangladesh market.",
     stack: ["Django", "Django REST Framework", "React", "Vite", "PostgreSQL", "REST API"],
     contributions: [
       "REST API with JWT login",
       "Restaurants, menus, cart and checkout",
-      "Dashboards for customers, restaurant owners and delivery staff",
+      "Separate dashboards for customers, restaurant owners and delivery staff",
       "Restaurant partner sign-up",
     ],
     links: [
@@ -213,12 +227,31 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "odoo",
-    index: "02",
-    kind: "ERP module",
-    title: "Odoo Employee Management System",
+    id: "dairy",
+    index: "03",
+    kind: "Full-stack web app",
+    title: "Daily Dairy Shop",
     description:
-      "A custom Odoo 19 module to manage employees, with ORM operations and custom business workflows.",
+      "An online dairy shop with a product catalog, a cart, orders and its own admin panel, built with Django.",
+    stack: ["Django", "Python", "Cloudinary", "Google sign-in", "Render"],
+    contributions: [
+      "Product catalog, search and cart",
+      "Order workflow that starts at checkout",
+      "Custom admin panel to manage products and orders",
+      "Image uploads through Cloudinary and Google sign-in",
+    ],
+    links: [
+      { label: "Live site", href: "https://dailydairyshop-3.onrender.com/" },
+      { label: "Source code", href: "https://github.com/Sharatpsd/DailyDairyShop" },
+    ],
+  },
+  {
+    id: "odoo",
+    index: "04",
+    kind: "ERP module",
+    title: "Odoo Employee Management",
+    description:
+      "A custom Odoo 19 module for employees, with ORM operations and custom business workflows.",
     stack: ["Odoo 19", "Python", "XML", "PostgreSQL", "Odoo ORM"],
     contributions: [
       "Employee, department and designation models",
@@ -229,30 +262,12 @@ export const projects: Project[] = [
     links: [{ label: "Source code", href: "https://github.com/Sharatpsd/odoo-employee-management" }],
   },
   {
-    id: "erp",
-    index: "03",
-    kind: "Company work · Betopia Group",
-    title: "Company-wide Odoo ERP",
-    description:
-      "I handle the HRMS for the whole of Betopia Group and work on Accounting, Sales, Inventory, Purchase, Manufacturing and Procurement.",
-    stack: ["Odoo", "Python", "XML", "OWL", "PostgreSQL"],
-    contributions: [
-      "HRMS for the whole company",
-      "Accounting, sales and CRM features",
-      "Inventory, purchase and procurement flows",
-      "Manufacturing (MRP) work",
-      "Custom modules, dashboards and reports",
-    ],
-    links: [],
-    note: "Company work is private. No code, screenshots or business data are shown.",
-  },
-  {
     id: "research",
-    index: "04",
+    index: "05",
     kind: "Research · Thesis",
     title: "Explainable Deep Learning for Eye Disease Classification",
     description:
-      "Explainable Deep Learning Framework for Multi-Disease Ocular Classification and Myopia Severity Estimation, using eye images from the ODIR-5K dataset.",
+      "An explainable deep learning framework that classifies several eye diseases and estimates myopia severity, using eye images from the ODIR-5K dataset.",
     stack: ["Python", "ResNet50", "Transfer learning", "Grad-CAM", "SHAP"],
     contributions: [
       "Finds several eye diseases from one image",
@@ -261,7 +276,7 @@ export const projects: Project[] = [
       "Shows why the model decided, with Grad-CAM and SHAP",
     ],
     links: [
-      { label: "Research paper", href: "https://drive.google.com/file/d/1EkV9sDJQ2V4Pq7loVsDbD5z4v42Br2lD/view" },
+      { label: "IEEE paper", href: "https://drive.google.com/file/d/1zRsJSd0g26G2rFPZczKIwirbUUbGGWT_/view?usp=sharing" },
       { label: "Source code", href: "https://github.com/Sharatpsd/Explainable-Ocular-Disease-Classification-" },
     ],
   },
@@ -274,12 +289,12 @@ export const research = {
 };
 
 export const services = [
-  { title: "ERP Development", body: "Custom Odoo modules, screens and business rules that fit how a company works." },
-  { title: "Backend Development", body: "Reliable server code in Python and Django." },
-  { title: "Full-Stack Web Apps", body: "Complete web apps with Django on the backend and React on the frontend." },
-  { title: "REST APIs", body: "Clean, secure APIs that other apps can depend on." },
-  { title: "Workflow Automation", body: "Approvals, alerts and reports that replace manual work." },
-  { title: "Database & Integration", body: "PostgreSQL data models and links between systems." },
+  { title: "ERP & Odoo", body: "Custom modules, screens and business rules that fit how your company really works." },
+  { title: "Backend & APIs", body: "Python and Django code that is clean, secure and easy to build on." },
+  { title: "Full-stack web apps", body: "Django on the back, React on the front, working end to end." },
+  { title: "Dashboards & reports", body: "Numbers your team can read at a glance." },
+  { title: "Workflow automation", body: "Approvals, alerts and reports that replace manual work." },
+  { title: "Something else?", body: "Got a strange problem? Tell me. I will figure out the right stack." },
 ];
 
 export const education = [
@@ -292,13 +307,13 @@ export const education = [
   {
     school: "Bajitpur Government College",
     degree: "Higher Secondary Certificate · Science",
-    detail: "GPA 4.67",
+    detail: "",
     year: "2020",
   },
   {
     school: "Bajitpur Hafez Abdur Razzak Pilot High School",
     degree: "Secondary School Certificate · Science",
-    detail: "GPA 4.33",
+    detail: "",
     year: "2018",
   },
 ];

@@ -4,10 +4,11 @@ import { gsap, ScrollTrigger, isFinePointer, prefersReducedMotion, PLAY_ONCE } f
 import { SectionHead } from "@/components/SectionHead";
 import { Icon } from "@/components/Icon";
 import { Magnetic } from "@/components/Magnetic";
-import { BiteVisual, ErpVisual, OdooVisual, ResearchVisual } from "./ProjectVisuals";
+import { BiteVisual, DairyVisual, ErpVisual, OdooVisual, ResearchVisual } from "./ProjectVisuals";
 
 const visuals: Record<string, () => JSX.Element> = {
   bite: BiteVisual,
+  dairy: DairyVisual,
   odoo: OdooVisual,
   erp: ErpVisual,
   research: ResearchVisual,
@@ -178,7 +179,7 @@ export function Projects() {
           label="Selected work"
           id="work-title"
           title="Featured projects."
-          lede="Four projects: a web app, an ERP module, my company work and my research."
+          lede="Production ERP work, two web apps, an Odoo module and a research paper."
         />
       </div>
       <div className="projects-stack container">

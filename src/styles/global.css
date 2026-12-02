@@ -1554,7 +1554,12 @@ a:hover .roll::after {
 .project-bite .chrome-body {
   aspect-ratio: 2.35;
 }
-.bite-shot {
+.project-dairy .chrome-body {
+  aspect-ratio: 2.143;
+}
+.bite-shot,
+.dairy-shot {
+  display: block;
   width: 100%;
   height: auto;
 }

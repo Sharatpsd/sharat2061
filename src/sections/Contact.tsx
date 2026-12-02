@@ -107,7 +107,7 @@ export function Contact() {
           {" "}
           <SplitText text="project in mind?" className="reveal-split contact-line serif" />
         </h2>
-        <p className="contact-lede reveal">Let&rsquo;s build something meaningful together.</p>
+        <p className="contact-lede reveal">Tell me the problem. I will tell you how I would solve it.</p>
 
         <div className="contact-grid">
           <form className="contact-form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit} noValidate>
