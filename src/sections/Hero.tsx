@@ -86,10 +86,7 @@ export function Hero({ ready }: { ready: boolean }) {
         <div className="hero-meta">
           <p className="status hero-reveal">
             <span className="dot-live" aria-hidden="true" />
-            {profile.title} at{" "}
-            <a href={profile.organizationUrl} target="_blank" rel="noopener noreferrer">
-              {profile.organization}
-            </a>
+            Building real ERP, every day
           </p>
           <p className="hero-local hero-reveal">
             {profile.location} · <DhakaTime />
@@ -97,7 +94,7 @@ export function Hero({ ready }: { ready: boolean }) {
         </div>
 
         <div className="hero-main">
-          <p className="hero-kicker hero-reveal">Odoo {profile.specialty} · All core modules</p>
+          <p className="hero-kicker hero-reveal">Problem solver · Odoo {profile.specialty} · Full-stack</p>
           <h1 className="hero-name" id="hero-title">
             <span className="hero-line">
               <SplitText text="Sharat Acharja" by="chars" />

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { erp, profile } from "@/data/content";
+import { erp } from "@/data/content";
 import { SectionHead } from "@/components/SectionHead";
 
 const inner = erp.modules.slice(0, 3);
@@ -33,7 +33,7 @@ export function ErpGalaxy() {
             label="ERP expertise"
             id="erp-title"
             title="Every core Odoo module."
-            lede={`At ${profile.organization}, I handle the HRMS for the whole company and work across all of these modules.`}
+            lede="I look after HR for a whole company and work across all of these modules."
           />
           <ul className="erp-core-list" onMouseLeave={() => setActive(null)}>
             {erp.modules.map((m, i) => (

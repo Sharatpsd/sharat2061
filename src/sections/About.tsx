@@ -6,8 +6,8 @@ import city1100 from "@/assets/img/city-1100.webp";
 
 const facts = [
   ["Role", profile.title],
-  ["Company", profile.organization],
-  ["Focus", "Odoo ERP: all core modules"],
+  ["Day job", "Odoo ERP, all core modules"],
+  ["Also", "Django, React, REST APIs"],
   ["Education", "B.Sc. in CSE, Green University (2026)"],
   ["Office", `${profile.location}, ${profile.country}`],
 ];
