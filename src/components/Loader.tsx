@@ -67,15 +67,15 @@ export function Loader({ onDone }: { onDone: () => void }) {
       const words = gsap.utils.toArray<HTMLElement>(".loader-big");
       gsap.set(words, { yPercent: 110 });
       words.forEach((w, i) => {
-        const at = 0.15 + i * 0.62;
+        const at = 0.2 + i * 1.05;
         const c = WORDS[i];
         tl.call(() => {
           el.style.setProperty("--l-bg", c.bg);
           el.style.setProperty("--l-ink", c.ink);
           el.style.setProperty("--l-accent", c.accent);
         }, undefined, at);
-        tl.to(w, { yPercent: 0, duration: 0.42, ease: "expo.out" }, at);
-        if (i < words.length - 1) tl.to(w, { yPercent: -110, duration: 0.3, ease: "expo.in" }, at + 0.5);
+        tl.to(w, { yPercent: 0, duration: 0.6, ease: "expo.out" }, at);
+        if (i < words.length - 1) tl.to(w, { yPercent: -110, duration: 0.4, ease: "expo.in" }, at + 0.8);
       });
 
       tl.to(".mono-s", { strokeDashoffset: 0, duration: 1.1, ease: "power3.inOut" }, 0)

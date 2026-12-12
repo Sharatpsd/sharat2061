@@ -6,12 +6,10 @@ import { Cursor } from "@/components/Cursor";
 import { Nav } from "@/components/Nav";
 import { SpiderMan } from "@/components/SpiderMan";
 import { Hero } from "@/sections/Hero";
-import { Marquee } from "@/components/Marquee";
 import { About } from "@/sections/About";
 import { ErpGalaxy } from "@/sections/ErpGalaxy";
 import { Experience } from "@/sections/Experience";
 import { Projects } from "@/sections/Projects";
-import { Expertise } from "@/sections/Expertise";
 import { Services } from "@/sections/Services";
 import { Education } from "@/sections/Education";
 import { Activity } from "@/sections/Activity";
@@ -49,13 +47,11 @@ export default function App() {
       <SpiderMan ready={ready} />
       <main id="main" ref={main}>
         <Hero ready={ready} />
-        <Marquee />
         <About />
         <ErpGalaxy />
         <Activity />
         <Experience />
         <Projects />
-        <Expertise />
         <Services />
         <Education />
         <Contact />
