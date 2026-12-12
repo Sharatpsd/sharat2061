@@ -315,8 +315,8 @@ export const featuredRepos = [
 
 // Career path shown as a rising chart: short labels only.
 export const journey = [
-  { when: "Nov 2025", role: "Intern", where: "Django", level: 1 },
-  { when: "Jan 2026", role: "Developer", where: "Python + DRF", level: 2 },
-  { when: "Jul 2026", role: "ERP Trainee", where: "Odoo", level: 3 },
-  { when: "Oct 2026", role: "Junior Engineer", where: "ERP, whole company", level: 4, now: true },
+  { when: "Nov 2025", role: "Backend Developer", where: "Python, Django", level: 1 },
+  { when: "Jan 2026", role: "Full Stack Developer", where: "Django + React", level: 2 },
+  { when: "Jul 2026", role: "ERP Developer", where: "Odoo", level: 3 },
+  { when: "Oct 2026", role: "Junior Software Engineer", where: "ERP, whole company", level: 4, now: true },
 ] as const;
