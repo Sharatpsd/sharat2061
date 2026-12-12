@@ -5,12 +5,14 @@ import { Monogram } from "./Monogram";
 const SEEN_KEY = "sam-intro-seen";
 
 // Intro words: each one gets its own backdrop (bg / ink / accent colour).
-const WORDS = [
+type Word = { text: string; bg: string; ink: string; accent: string; size?: string };
+const WORDS: readonly Word[] = [
   { text: "ANY PROBLEM.", bg: "#0b0b0c", ink: "#f2efe9", accent: "#ff6a3d" },
   { text: "ANY STACK.", bg: "#ff6a3d", ink: "#0b0b0c", accent: "#0b0b0c" },
+  { text: "GIVE ME YOUR REQUIREMENT.", bg: "#1a1a1d", ink: "#f2efe9", accent: "#ff6a3d", size: "clamp(1.6rem, 6.4vw, 6rem)" },
   { text: "I WILL DO IT.", bg: "#f2efe9", ink: "#0b0b0c", accent: "#ff6a3d" },
   { text: "HIRE ME.", bg: "#0b0b0c", ink: "#f2efe9", accent: "#ff6a3d" },
-] as const;
+];
 
 function introSeen() {
   try {
@@ -65,7 +67,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
       const words = gsap.utils.toArray<HTMLElement>(".loader-big");
       gsap.set(words, { yPercent: 110 });
       words.forEach((w, i) => {
-        const at = 0.15 + i * 0.68;
+        const at = 0.15 + i * 0.62;
         const c = WORDS[i];
         tl.call(() => {
           el.style.setProperty("--l-bg", c.bg);
@@ -111,7 +113,9 @@ export function Loader({ onDone }: { onDone: () => void }) {
         <div className="loader-big-wrap" aria-hidden="true">
           {WORDS.map((w) => (
             <span key={w.text} className="mask loader-big-mask">
-              <span className="loader-big">{w.text}</span>
+              <span className="loader-big" style={w.size ? { fontSize: w.size } : undefined}>
+                {w.text}
+              </span>
             </span>
           ))}
         </div>
