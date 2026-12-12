@@ -113,14 +113,22 @@ export function Hero({ ready }: { ready: boolean }) {
             </Magnetic>
             <Magnetic>
               <a href="#contact" className="btn btn-ghost" data-sm="contact">
+                <Icon name="mail" size={16} />
                 Contact me
               </a>
             </Magnetic>
-            <a className="link-underline" href={profile.links.resume} target="_blank" rel="noopener noreferrer" data-sm="resume">
-              <Icon name="file" size={16} />
-              Download resume
-            </a>
+            <Magnetic>
+              <a className="btn btn-ghost btn-resume" href={profile.links.resume} target="_blank" rel="noopener noreferrer" data-sm="resume">
+                <Icon name="download" size={16} />
+                Download resume
+                <span className="btn-tag">PDF</span>
+              </a>
+            </Magnetic>
           </div>
+          <p className="hero-hint hero-reveal">
+            <Icon name="spark" size={14} />
+            Go on, click a button. Spidey swings to it.
+          </p>
           <ul className="hero-social hero-reveal" aria-label="Find me online">
             <li>
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer" data-sm="github">

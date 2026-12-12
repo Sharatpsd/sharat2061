@@ -121,6 +121,20 @@ export function Contact() {
               {field("name", "Your name", { auto: "name" })}
               {field("email", "Email address", { type: "email", auto: "email" })}
             </div>
+            <div className="topic-row" role="group" aria-label="What do you need?">
+              <span className="topic-label">I need</span>
+              {["ERP / Odoo", "Web app", "API / backend", "Something else"].map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  className={`topic${form.subject === t ? " is-on" : ""}`}
+                  aria-pressed={form.subject === t}
+                  onClick={() => setForm((f) => ({ ...f, subject: f.subject === t ? "" : t }))}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
             {field("subject", "Subject", { optional: true })}
             {field("message", "Tell me about your project", { area: true })}
 

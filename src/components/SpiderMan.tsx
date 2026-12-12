@@ -51,6 +51,11 @@ export function SpiderMan({ ready }: { ready: boolean }) {
     if (linkedin) sm.bind(linkedin, { onArrive: external(profile.links.linkedin) });
     if (mail) sm.bind(mail, { onArrive: () => (window.location.href = `mailto:${profile.email}`) });
 
+    // Every outbound link in the work and contact sections: he swings to it, then it opens.
+    document.querySelectorAll<HTMLAnchorElement>('.projects a[target="_blank"], .contact-links a[target="_blank"]').forEach((a) => {
+      sm.bind(a, { onArrive: () => window.open(a.href, "_blank", "noopener,noreferrer") });
+    });
+
     return () => sm.destroy();
   }, [ready]);
 

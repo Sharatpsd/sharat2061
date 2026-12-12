@@ -3302,3 +3302,195 @@ rect.heat:hover {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   Clear click cues (hero)
+   ========================================================================== */
+.btn-resume {
+  border-style: dashed;
+}
+.btn-tag {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+.btn-resume:hover .btn-tag {
+  background: rgba(11, 11, 12, 0.12);
+  color: #0b0b0c;
+}
+.btn-primary {
+  box-shadow: 0 0 0 0 rgba(255, 106, 61, 0.55);
+  animation: cta-pulse 2.6s var(--ease) 2.5s infinite;
+}
+@keyframes cta-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 106, 61, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 16px rgba(255, 106, 61, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary { animation: none; }
+}
+.hero-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-2);
+}
+
+/* ==========================================================================
+   Projects: per-project colour, ghost index, richer cards
+   ========================================================================== */
+.project-erp { --pc: #ff6a3d; }
+.project-bite { --pc: #ff4d5e; }
+.project-dairy { --pc: #4aa8ff; }
+.project-odoo { --pc: #b07cff; }
+.project-research { --pc: #4fd1a5; }
+.project-card {
+  background:
+    radial-gradient(60% 50% at 8% 0%, color-mix(in srgb, var(--pc, #ff6a3d) 22%, transparent), transparent 70%),
+    linear-gradient(160deg, #17171a, #0f0f11 60%);
+  border-color: color-mix(in srgb, var(--pc, #ff6a3d) 28%, rgba(242, 239, 233, 0.08));
+  overflow: hidden;
+}
+.project-card::after {
+  content: "";
+  position: absolute;
+  left: clamp(24px, 3.4vw, 48px);
+  top: 0;
+  width: 84px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--pc, #ff6a3d);
+}
+.project-index {
+  color: var(--pc, var(--accent));
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.project-title {
+  font-weight: 500;
+}
+.project-points li {
+  padding: 9px 14px 9px 38px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.project-points li::before {
+  left: 14px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pc, #ff6a3d) 35%, transparent);
+  box-shadow: inset 0 0 0 3px var(--pc, #ff6a3d);
+}
+.project .tags li {
+  border-color: color-mix(in srgb, var(--pc, #ff6a3d) 35%, transparent);
+}
+.project-links .btn-primary {
+  background: var(--pc, var(--text));
+  color: #0b0b0c;
+  animation: none;
+}
+.project-links .btn-primary::before {
+  background: var(--text);
+}
+.project-visual-inner {
+  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--pc, #ff6a3d) 40%, transparent);
+}
+
+/* ==========================================================================
+   Contact form: boxed fields, topic chips
+   ========================================================================== */
+.contact-form {
+  gap: 14px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+}
+.field {
+  padding-top: 0;
+}
+.field input,
+.field textarea {
+  padding: 26px 16px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: var(--fs-base);
+  min-height: 62px;
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+.field textarea {
+  min-height: 160px;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  background: rgba(255, 106, 61, 0.05);
+  box-shadow: 0 0 0 4px rgba(255, 106, 61, 0.14);
+}
+.field label {
+  left: 16px;
+  top: 20px;
+  font-size: var(--fs-base);
+}
+.field-area textarea + label {
+  top: 20px;
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+  transform: translateY(-13px) scale(0.74);
+  color: var(--accent-2);
+}
+.field-line {
+  display: none;
+}
+.topic-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.topic-label {
+  margin-right: 4px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.topic {
+  padding: 9px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.topic:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.topic.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0b0c;
+  font-weight: 600;
+}

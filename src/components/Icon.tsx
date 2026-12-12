@@ -1,4 +1,4 @@
-type IconName = "arrow" | "arrowUp" | "github" | "linkedin" | "mail" | "file" | "copy" | "check" | "external";
+type IconName = "arrow" | "arrowUp" | "github" | "linkedin" | "mail" | "file" | "copy" | "check" | "external" | "download" | "spark";
 
 const paths: Record<IconName, JSX.Element> = {
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
@@ -23,6 +23,8 @@ const paths: Record<IconName, JSX.Element> = {
     </>
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  download: <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />,
+  spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />,
   github: (
     <path
       fill="currentColor"
