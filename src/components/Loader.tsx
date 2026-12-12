@@ -91,9 +91,11 @@ export function Loader({ onDone }: { onDone: () => void }) {
           gsap
             .timeline({ onComplete: finish })
             .to(progress, { v: 100, duration: 0.35, ease: "power1.out", onUpdate: () => setCount(Math.round(progress.v)) })
-            .to(".loader-word, .loader-count, .loader-big", { yPercent: -110, duration: 0.7, ease: "expo.in", stagger: 0.04 })
-            .to(".loader-mark", { scale: 0.6, autoAlpha: 0, duration: 0.6, ease: "expo.in" }, "<")
-            .to(el, { clipPath: "inset(0 0 100% 0)", duration: 1, ease: "expo.inOut" }, "-=0.25");
+            // Netflix-style handover: the final word zooms toward the viewer and the page shows through it.
+            .to(".loader-word, .loader-count, .loader-mark", { autoAlpha: 0, duration: 0.25, ease: "power1.in" })
+            .to(".loader-big-wrap", { scale: 22, duration: 1.05, ease: "expo.in", transformOrigin: "50% 52%" }, "<0.05")
+            .to(el, { backgroundColor: "rgba(11,11,12,0)", duration: 0.5, ease: "power1.in" }, "-=0.55")
+            .to(".loader-big-wrap", { autoAlpha: 0, duration: 0.3, ease: "power1.out" }, "-=0.3");
         });
       });
     }, el);
