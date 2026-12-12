@@ -179,7 +179,8 @@ export function Projects() {
           label="Selected work"
           id="work-title"
           title="Featured projects."
-          lede="Production ERP work, two web apps, an Odoo module and a research paper."
+          align="center"
+          lede="ERP in production, two web apps, an Odoo module, one paper."
         />
       </div>
       <div className="projects-stack container">

@@ -106,36 +106,36 @@ export function Hero({ ready }: { ready: boolean }) {
           <p className="hero-tagline hero-reveal">{profile.tagline}</p>
           <div className="hero-ctas hero-reveal">
             <Magnetic>
-              <a href="#work" className="btn btn-primary" onClick={go("work")}>
+              <a href="#work" className="btn btn-primary" data-sm="work">
                 See my work
                 <Icon name="arrow" />
               </a>
             </Magnetic>
             <Magnetic>
-              <a href="#contact" className="btn btn-ghost" onClick={go("contact")}>
+              <a href="#contact" className="btn btn-ghost" data-sm="contact">
                 Contact me
               </a>
             </Magnetic>
-            <a className="link-underline" href={profile.links.resume} target="_blank" rel="noopener noreferrer">
+            <a className="link-underline" href={profile.links.resume} target="_blank" rel="noopener noreferrer" data-sm="resume">
               <Icon name="file" size={16} />
               Download resume
             </a>
           </div>
           <ul className="hero-social hero-reveal" aria-label="Find me online">
             <li>
-              <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" data-sm="github">
                 <Icon name="github" size={17} />
                 GitHub
               </a>
             </li>
             <li>
-              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" data-sm="linkedin">
                 <Icon name="linkedin" size={16} />
                 LinkedIn
               </a>
             </li>
             <li>
-              <a href={`mailto:${profile.email}`}>
+              <a href={`mailto:${profile.email}`} data-sm="mail">
                 <Icon name="mail" size={17} />
                 {profile.email}
               </a>

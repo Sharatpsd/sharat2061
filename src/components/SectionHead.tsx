@@ -1,11 +1,11 @@
 import { SplitText } from "./SplitText";
 
-type Props = { index: string; label: string; title: string; id: string; lede?: string };
+type Props = { index: string; label: string; title: string; id: string; lede?: string; align?: "left" | "right" | "center" };
 
 /** Consistent editorial section heading: numbered eyebrow + masked title. */
-export function SectionHead({ index, label, title, id, lede }: Props) {
+export function SectionHead({ index, label, title, id, lede, align = "left" }: Props) {
   return (
-    <header className="section-head">
+    <header className={`section-head section-head--${align}`}>
       <p className="eyebrow reveal">
         <span className="eyebrow-index">{index}</span>
         <span className="eyebrow-rule" aria-hidden="true" />

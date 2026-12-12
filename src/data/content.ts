@@ -9,7 +9,7 @@ export const profile = {
   specialty: "ERP",
   location: "Gulshan 1, Dhaka",
   country: "Bangladesh",
-  tagline: "Give me a messy business problem and I will turn it into software that just works. ERP is my day job, but I am happy in any stack.",
+  tagline: "Give me a messy problem. I'll ship software that works. ERP by day, any stack by choice.",
   email: "sharatacharjee6@gmail.com",
   links: {
     github: "https://github.com/Sharatpsd",
@@ -29,39 +29,29 @@ export const nav = [
 ] as const;
 
 export const about = {
-  statement: "Give me a problem and I will find a way to turn it into working software.",
+  statement: "Give me a problem. I'll find a way to ship it.",
   paragraphs: [
-    "I am a software engineer from Dhaka. My day job is Odoo ERP: I look after HR for a whole company and work across accounting, sales, purchase and more, with real people relying on it every day.",
-    "I started out writing Python and Django APIs and small web apps. ERP taught me to be careful, because when something breaks, somebody's salary or invoice is wrong.",
-    "I don't think of myself as an ERP-only person. If a problem needs a web app, an API, a dashboard or a small script, I will build it. I also use AI coding agents a lot, because they make me faster, and I read every line before it ships.",
-    "B.Sc. in Computer Science & Engineering, Green University of Bangladesh, 2026.",
+    "Software engineer from Dhaka. My day job is Odoo ERP: HR for a whole company, plus accounting, sales and purchase, with real people relying on it daily.",
+    "I started with Python and Django. ERP taught me to be careful: when it breaks, somebody's salary is wrong.",
+    "Not ERP-only. If it needs a web app, an API or a dashboard, I build it. I use AI coding agents to move faster, and read every line before it ships.",
   ],
   principles: [
-    {
-      title: "Understand the problem first",
-      body: "I talk to the people who use it before I write anything.",
-    },
-    {
-      title: "Keep it simple",
-      body: "Clear data, clear logic, and code that is easy to change later.",
-    },
-    {
-      title: "Build it to last",
-      body: "Software that still works well long after launch.",
-    },
+    { title: "Understand first", body: "Talk to the people who use it before writing code." },
+    { title: "Keep it simple", body: "Clear data, clear logic, easy to change." },
+    { title: "Build to last", body: "Still working well long after launch." },
   ],
 };
 
 export const erp = {
   modules: [
-    { name: "HRMS", short: "HRMS", body: "HR for the whole company: employees, attendance, leave and payroll." },
-    { name: "Accounting & Invoicing", short: "Accounting", body: "Accounts, invoices, payments and financial reports." },
-    { name: "Sales & CRM", short: "Sales & CRM", body: "Leads, quotations, orders and customers." },
-    { name: "Inventory & Purchase", short: "Inventory", body: "Stock, warehouses, vendors and purchase orders." },
-    { name: "Manufacturing (MRP)", short: "MRP", body: "Bills of materials, work orders and production." },
-    { name: "Procurement", short: "Procurement", body: "Requisitions, approvals and procurement KPIs." },
+    { name: "HRMS", short: "HRMS", body: "Employees, attendance, leave, payroll." },
+    { name: "Accounting & Invoicing", short: "Accounting", body: "Accounts, invoices, payments, reports." },
+    { name: "Sales & CRM", short: "Sales & CRM", body: "Leads, quotes, orders, customers." },
+    { name: "Inventory & Purchase", short: "Inventory", body: "Stock, vendors, purchase orders." },
+    { name: "Manufacturing (MRP)", short: "MRP", body: "BoMs, work orders, production." },
+    { name: "Procurement", short: "Procurement", body: "Requisitions, approvals, KPIs." },
   ],
-  customization: "Need something Odoo does not do out of the box? I build that too: new screens, reports, workflows and integrations.",
+  customization: "Odoo can't do it out of the box? I build it: screens, reports, workflows, integrations.",
 };
 
 export type Role = {
@@ -84,17 +74,8 @@ export const experience: Role[] = [
     unit: "Dhaka",
     period: "15 October 2026 – Present",
     current: true,
-    summary: "Promoted to Junior Software Engineer. I look after HR for the whole company and work across the other core Odoo modules.",
-    points: [
-      "Company-wide HRMS on Odoo",
-      "Accounting & Invoicing",
-      "Sales & CRM",
-      "Inventory & Purchase",
-      "Manufacturing (MRP)",
-      "Procurement",
-      "Custom modules and features",
-      "Dashboards and reports",
-    ],
+    summary: "Promoted. I own HR for the whole company and work across the core Odoo modules.",
+    points: ["Company-wide HRMS", "Accounting, Sales, Purchase", "MRP and Procurement", "Custom modules, dashboards, reports"],
     tags: ["Odoo", "Python", "XML", "OWL", "PostgreSQL"],
   },
   {
@@ -102,7 +83,7 @@ export const experience: Role[] = [
     role: "Odoo ERP Trainee",
     unit: "Dhaka",
     period: "15 July 2026 – 14 October 2026",
-    summary: "Joined the ERP team and started building Odoo modules for everyday company use.",
+    summary: "Joined the ERP team and built Odoo modules for daily company use.",
     tags: ["Odoo", "Python", "PostgreSQL"],
   },
   {
@@ -111,7 +92,7 @@ export const experience: Role[] = [
     role: "Python & Django",
     unit: "Full-time",
     period: "January 2026 – June 2026",
-    summary: "Built web projects and REST APIs with Python and Django.",
+    summary: "Web projects and REST APIs in Python and Django.",
     tags: ["Python", "Django", "Django REST Framework", "PostgreSQL"],
   },
   {
@@ -119,7 +100,7 @@ export const experience: Role[] = [
     companyUrl: "https://www.robotechvalley.com/",
     role: "Internship",
     period: "November 2025 – December 2025",
-    summary: "Where it started: backend work in Python and Django.",
+    summary: "Where it started: backend work in Django.",
     tags: ["Python", "Django", "DRF"],
     link: {
       label: "Internship certificate",
@@ -134,43 +115,43 @@ export const skills: SkillGroup[] = [
   {
     key: "erp",
     title: "ERP",
-    note: "My main work: all core Odoo modules, plus custom ones.",
+    note: "Main work: core Odoo modules and custom ones.",
     items: ["Odoo 19", "HRMS", "Accounting", "Sales & CRM", "Inventory", "Purchase", "MRP", "Procurement", "Customization", "Python ORM", "XML Views", "OWL"],
   },
   {
     key: "backend",
     title: "Backend",
-    note: "APIs and server code with clean structure and secure login.",
+    note: "Clean APIs with secure login.",
     items: ["Django", "Django REST Framework", "REST API", "Node.js"],
   },
   {
     key: "frontend",
     title: "Frontend",
-    note: "Clean, responsive screens that connect to the backend.",
+    note: "Responsive screens on top of the API.",
     items: ["React.js", "Vite", "HTML5", "CSS3", "Tailwind CSS"],
   },
   {
     key: "languages",
     title: "Languages",
-    note: "Python every day, JavaScript for the frontend.",
+    note: "Python daily, JavaScript for the front.",
     items: ["Python", "JavaScript"],
   },
   {
     key: "ai",
     title: "AI Agents",
-    note: "I use AI coding agents to plan, build and test faster, and I review every change.",
+    note: "To plan, build and test faster. I review every change.",
     items: ["Claude", "Codex"],
   },
   {
     key: "database",
     title: "Database",
-    note: "Data models and queries that business logic depends on.",
+    note: "Data models business logic depends on.",
     items: ["PostgreSQL"],
   },
   {
     key: "tools",
     title: "Tools",
-    note: "My daily tools to build, test and ship.",
+    note: "What I build, test and ship with.",
     items: ["Git", "GitHub", "PyCharm", "Postman", "Figma"],
   },
 ];
@@ -192,17 +173,16 @@ export const projects: Project[] = [
     id: "erp",
     index: "01",
     kind: "Production work",
-    title: "ERP automation people actually use",
+    title: "ERP automation people use",
     description:
-      "Things I built for a real company's ERP to replace spreadsheets and manual steps. The code is private, so here is what it does instead.",
+      "Built for a real company's ERP to replace spreadsheets and manual steps. Code is private.",
     stack: ["Odoo 19", "Python", "OWL", "XML", "PostgreSQL"],
     contributions: [
-      "Final settlement for people who leave: calculated automatically, with a printable bill. It used to be Excel.",
-      "Cheque register with a visual print designer and amount in words",
-      "Salary and tax certificates that employees request themselves",
-      "Birthday and anniversary greetings that send themselves",
-      "Leave, attendance and payroll reports, plus supervisor dashboards",
-      "A full procurement flow and management dashboards for a client ERP",
+      "Final settlement for leavers, auto-calculated with a printable bill",
+      "Cheque register with print designer and amount in words",
+      "Self-service salary and tax certificates",
+      "Leave, attendance and payroll reports, plus dashboards",
+      "Full procurement flow for a client ERP",
     ],
     links: [{ label: "See the full work list", href: profile.links.workList }],
     note: "Source code, screenshots and business data stay private.",
@@ -213,13 +193,12 @@ export const projects: Project[] = [
     kind: "Full-stack web app",
     title: "Bite — Food Delivery App",
     description:
-      "A food delivery app built with Django REST Framework and React, made for the Bangladesh market.",
+      "Food delivery app on Django REST Framework and React, made for Bangladesh.",
     stack: ["Django", "Django REST Framework", "React", "Vite", "PostgreSQL", "REST API"],
     contributions: [
       "REST API with JWT login",
-      "Restaurants, menus, cart and checkout",
-      "Separate dashboards for customers, restaurant owners and delivery staff",
-      "Restaurant partner sign-up",
+      "Menus, cart and checkout",
+      "Dashboards for customers, owners and riders",
     ],
     links: [
       { label: "Live site", href: "https://bite-bd.onrender.com/" },
@@ -232,13 +211,12 @@ export const projects: Project[] = [
     kind: "Full-stack web app",
     title: "Daily Dairy Shop",
     description:
-      "An online dairy shop with a product catalog, a cart, orders and its own admin panel, built with Django.",
+      "Online dairy shop with catalog, cart, orders and its own admin panel.",
     stack: ["Django", "Python", "Cloudinary", "Google sign-in", "Render"],
     contributions: [
-      "Product catalog, search and cart",
-      "Order workflow that starts at checkout",
-      "Custom admin panel to manage products and orders",
-      "Image uploads through Cloudinary and Google sign-in",
+      "Catalog, search and cart",
+      "Checkout-to-order workflow",
+      "Custom admin for products and orders",
     ],
     links: [
       { label: "Live site", href: "https://dailydairyshop-3.onrender.com/" },
@@ -251,13 +229,12 @@ export const projects: Project[] = [
     kind: "ERP module",
     title: "Odoo Employee Management",
     description:
-      "A custom Odoo 19 module for employees, with ORM operations and custom business workflows.",
+      "Custom Odoo 19 module for employees, with its own business workflows.",
     stack: ["Odoo 19", "Python", "XML", "PostgreSQL", "Odoo ORM"],
     contributions: [
-      "Employee, department and designation models",
-      "Attendance, leave, documents and assets",
-      "Multi-step approval workflows",
-      "Kanban, list and form views, plus dashboards",
+      "Employees, departments, attendance, leave",
+      "Multi-step approvals",
+      "Kanban, list, form views and dashboards",
     ],
     links: [{ label: "Source code", href: "https://github.com/Sharatpsd/odoo-employee-management" }],
   },
@@ -267,13 +244,12 @@ export const projects: Project[] = [
     kind: "Research · Thesis",
     title: "Explainable Deep Learning for Eye Disease Classification",
     description:
-      "An explainable deep learning framework that classifies several eye diseases and estimates myopia severity, using eye images from the ODIR-5K dataset.",
+      "Deep learning that classifies eye diseases and estimates myopia severity from ODIR-5K images.",
     stack: ["Python", "ResNet50", "Transfer learning", "Grad-CAM", "SHAP"],
     contributions: [
-      "Finds several eye diseases from one image",
-      "ResNet50 model with a custom output layer",
-      "Estimates how severe myopia is",
-      "Shows why the model decided, with Grad-CAM and SHAP",
+      "Several eye diseases from one image",
+      "ResNet50 with a custom output layer",
+      "Explains its decisions with Grad-CAM and SHAP",
     ],
     links: [
       { label: "IEEE paper", href: "https://drive.google.com/file/d/1zRsJSd0g26G2rFPZczKIwirbUUbGGWT_/view?usp=sharing" },
@@ -289,12 +265,12 @@ export const research = {
 };
 
 export const services = [
-  { title: "ERP & Odoo", body: "Custom modules, screens and business rules that fit how your company really works." },
-  { title: "Backend & APIs", body: "Python and Django code that is clean, secure and easy to build on." },
-  { title: "Full-stack web apps", body: "Django on the back, React on the front, working end to end." },
-  { title: "Dashboards & reports", body: "Numbers your team can read at a glance." },
-  { title: "Workflow automation", body: "Approvals, alerts and reports that replace manual work." },
-  { title: "Something else?", body: "Got a strange problem? Tell me. I will figure out the right stack." },
+  { title: "ERP & Odoo", body: "Custom modules and rules that fit how you work." },
+  { title: "Backend & APIs", body: "Clean, secure Python and Django." },
+  { title: "Full-stack apps", body: "Django back, React front, end to end." },
+  { title: "Dashboards", body: "Numbers your team reads at a glance." },
+  { title: "Automation", body: "Approvals and alerts replace manual work." },
+  { title: "Something else?", body: "Strange problem? I'll find the stack." },
 ];
 
 export const education = [

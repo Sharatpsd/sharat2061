@@ -61,7 +61,8 @@ export function Expertise() {
           label="Technical expertise"
           id="expertise-title"
           title="The tools I use every day."
-          lede="No skill bars or scores. Just the tools I really use, grouped by area."
+          align="right"
+          lede="No skill bars. Just what I really use."
         />
 
         <div className="expertise-layout">

@@ -4,7 +4,9 @@ import { initReveals } from "@/lib/reveals";
 import { Loader } from "@/components/Loader";
 import { Cursor } from "@/components/Cursor";
 import { Nav } from "@/components/Nav";
+import { SpiderMan } from "@/components/SpiderMan";
 import { Hero } from "@/sections/Hero";
+import { Marquee } from "@/components/Marquee";
 import { About } from "@/sections/About";
 import { ErpGalaxy } from "@/sections/ErpGalaxy";
 import { Experience } from "@/sections/Experience";
@@ -44,8 +46,10 @@ export default function App() {
       <Cursor />
       <div className="grain" aria-hidden="true" />
       <Nav />
+      <SpiderMan ready={ready} />
       <main id="main" ref={main}>
         <Hero ready={ready} />
+        <Marquee />
         <About />
         <ErpGalaxy />
         <Activity />

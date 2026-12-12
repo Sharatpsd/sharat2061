@@ -89,7 +89,8 @@ export function Activity() {
           label="Development activity"
           id="activity-title"
           title="My GitHub activity."
-          lede={`Real data from my public GitHub profile, updated on every deploy. Last update: ${updated}.`}
+          align="right"
+          lede={`Live from my public profile. Updated ${updated}.`}
         />
 
         <div className="activity-stats">

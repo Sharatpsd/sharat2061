@@ -4,6 +4,14 @@ import { Monogram } from "./Monogram";
 
 const SEEN_KEY = "sam-intro-seen";
 
+// Intro words: each one gets its own backdrop (bg / ink / accent colour).
+const WORDS = [
+  { text: "ANY PROBLEM.", bg: "#0b0b0c", ink: "#f2efe9", accent: "#ff6a3d" },
+  { text: "ANY STACK.", bg: "#ff6a3d", ink: "#0b0b0c", accent: "#0b0b0c" },
+  { text: "I WILL DO IT.", bg: "#f2efe9", ink: "#0b0b0c", accent: "#ff6a3d" },
+  { text: "HIRE ME.", bg: "#0b0b0c", ink: "#f2efe9", accent: "#ff6a3d" },
+] as const;
+
 function introSeen() {
   try {
     return sessionStorage.getItem(SEEN_KEY) === "1";
@@ -34,6 +42,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
     };
 
     if (quick) {
+      gsap.set(".loader-big-wrap", { display: "none" });
       gsap.to(el, { autoAlpha: 0, duration: 0.45, ease: "power2.out", delay: 0.1, onComplete: finish });
       return;
     }
@@ -52,7 +61,22 @@ export function Loader({ onDone }: { onDone: () => void }) {
     const ctx = gsap.context(() => {
       gsap.set(".mono-s, .mono-m", { strokeDasharray: 1, strokeDashoffset: 1 });
       const tl = gsap.timeline();
-      tl.to(".mono-s", { strokeDashoffset: 0, duration: 1.1, ease: "power3.inOut" })
+      // Words: ANY PROBLEM. -> ANY STACK. -> I WILL DO IT. -> HIRE ME. (last one stays until the curtain lifts)
+      const words = gsap.utils.toArray<HTMLElement>(".loader-big");
+      gsap.set(words, { yPercent: 110 });
+      words.forEach((w, i) => {
+        const at = 0.15 + i * 0.68;
+        const c = WORDS[i];
+        tl.call(() => {
+          el.style.setProperty("--l-bg", c.bg);
+          el.style.setProperty("--l-ink", c.ink);
+          el.style.setProperty("--l-accent", c.accent);
+        }, undefined, at);
+        tl.to(w, { yPercent: 0, duration: 0.42, ease: "expo.out" }, at);
+        if (i < words.length - 1) tl.to(w, { yPercent: -110, duration: 0.3, ease: "expo.in" }, at + 0.5);
+      });
+
+      tl.to(".mono-s", { strokeDashoffset: 0, duration: 1.1, ease: "power3.inOut" }, 0)
         .to(".mono-m", { strokeDashoffset: 0, duration: 1.1, ease: "power3.inOut" }, "-=0.75")
         .from(".loader-word", { yPercent: 110, duration: 0.9, stagger: 0.06 }, 0.2)
         .to(progress, {
@@ -67,7 +91,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
           gsap
             .timeline({ onComplete: finish })
             .to(progress, { v: 100, duration: 0.35, ease: "power1.out", onUpdate: () => setCount(Math.round(progress.v)) })
-            .to(".loader-word, .loader-count", { yPercent: -110, duration: 0.7, ease: "expo.in", stagger: 0.04 })
+            .to(".loader-word, .loader-count, .loader-big", { yPercent: -110, duration: 0.7, ease: "expo.in", stagger: 0.04 })
             .to(".loader-mark", { scale: 0.6, autoAlpha: 0, duration: 0.6, ease: "expo.in" }, "<")
             .to(el, { clipPath: "inset(0 0 100% 0)", duration: 1, ease: "expo.inOut" }, "-=0.25");
         });
@@ -82,6 +106,13 @@ export function Loader({ onDone }: { onDone: () => void }) {
     <div ref={root} className="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
       <div className="loader-inner">
         <Monogram className="loader-mark" />
+        <div className="loader-big-wrap" aria-hidden="true">
+          {WORDS.map((w) => (
+            <span key={w.text} className="mask loader-big-mask">
+              <span className="loader-big">{w.text}</span>
+            </span>
+          ))}
+        </div>
         <div className="loader-line">
           <span className="mask">
             <span className="loader-word">Sharat Acharja Mugdho</span>
