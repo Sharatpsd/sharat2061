@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { Monogram } from "./Monogram";
 
-const SEEN_KEY = "sam-intro-seen";
-
 // Intro words: each one gets its own backdrop (bg / ink / accent colour).
 type Word = { text: string; bg: string; ink: string; accent: string; size?: string };
 const WORDS: readonly Word[] = [
@@ -13,14 +11,6 @@ const WORDS: readonly Word[] = [
   { text: "I WILL DO IT.", bg: "#f2efe9", ink: "#0b0b0c", accent: "#ff6a3d" },
   { text: "HIRE ME.", bg: "#0b0b0c", ink: "#f2efe9", accent: "#ff6a3d" },
 ];
-
-function introSeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Intro sequence: the monogram draws itself while real page assets load
@@ -34,11 +24,8 @@ export function Loader({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     const el = root.current!;
-    const quick = prefersReducedMotion() || introSeen();
+    const quick = prefersReducedMotion();
     const finish = () => {
-      try {
-        sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {}
       setGone(true);
       onDone();
     };

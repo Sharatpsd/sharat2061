@@ -22,6 +22,7 @@ export default function App() {
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (!window.location.hash) window.scrollTo(0, 0);   // every load starts at the very top, with the intro
     setScrollLocked(true);
     startSmoothScroll();
     return initReveals(main.current!);
