@@ -19,7 +19,7 @@ const WORDS: readonly Word[] = [
  */
 export function Loader({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const [count, setCount] = useState(0);
+  const countEl = useRef<HTMLSpanElement>(null);
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
@@ -36,6 +36,9 @@ export function Loader({ onDone }: { onDone: () => void }) {
       return;
     }
 
+    const setCountText = (n: number) => {
+      if (countEl.current) countEl.current.textContent = String(n).padStart(3, "0");
+    };
     const progress = { v: 0 };
     const ready = Promise.race([
       Promise.all([
@@ -52,7 +55,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
       const tl = gsap.timeline();
       // Words: ANY PROBLEM. -> ANY STACK. -> I WILL DO IT. -> HIRE ME. (last one stays until the curtain lifts)
       const words = gsap.utils.toArray<HTMLElement>(".loader-big");
-      gsap.set(words, { yPercent: 110 });
+      gsap.set(words, { yPercent: 110, autoAlpha: 0 });
       words.forEach((w, i) => {
         const at = 0.2 + i * 1.05;
         const c = WORDS[i];
@@ -61,8 +64,13 @@ export function Loader({ onDone }: { onDone: () => void }) {
           el.style.setProperty("--l-ink", c.ink);
           el.style.setProperty("--l-accent", c.accent);
         }, undefined, at);
+        // Only one word is ever visible: it is shown right before it rises and hidden once it has left.
+        tl.set(w, { autoAlpha: 1 }, at);
         tl.to(w, { yPercent: 0, duration: 0.6, ease: "expo.out" }, at);
-        if (i < words.length - 1) tl.to(w, { yPercent: -110, duration: 0.4, ease: "expo.in" }, at + 0.8);
+        if (i < words.length - 1) {
+          tl.to(w, { yPercent: -110, duration: 0.4, ease: "expo.in" }, at + 0.8);
+          tl.set(w, { autoAlpha: 0 }, at + 1.2);
+        }
       });
 
       tl.to(".mono-s", { strokeDashoffset: 0, duration: 1.1, ease: "power3.inOut" }, 0)
@@ -72,14 +80,14 @@ export function Loader({ onDone }: { onDone: () => void }) {
           v: 86,
           duration: 1.2,
           ease: "power2.out",
-          onUpdate: () => setCount(Math.round(progress.v)),
+          onUpdate: () => setCountText(Math.round(progress.v)),
         }, 0);
 
       ready.then(() => {
         tl.then(() => {
           gsap
             .timeline({ onComplete: finish })
-            .to(progress, { v: 100, duration: 0.35, ease: "power1.out", onUpdate: () => setCount(Math.round(progress.v)) })
+            .to(progress, { v: 100, duration: 0.35, ease: "power1.out", onUpdate: () => setCountText(Math.round(progress.v)) })
             // Netflix-style handover: the final word zooms toward the viewer and the page shows through it.
             .to(".loader-word, .loader-count, .loader-mark", { autoAlpha: 0, duration: 0.25, ease: "power1.in" })
             .to(".loader-big-wrap", { scale: 22, duration: 1.05, ease: "expo.in", transformOrigin: "50% 52%" }, "<0.05")
@@ -116,7 +124,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
         </div>
       </div>
       <span className="mask loader-count-wrap" aria-hidden="true">
-        <span className="loader-count">{String(count).padStart(3, "0")}</span>
+        <span ref={countEl} className="loader-count">000</span>
       </span>
     </div>
   );

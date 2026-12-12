@@ -26,8 +26,6 @@ export function Cursor() {
       dy(e.clientY);
       rx(e.clientX);
       ry(e.clientY);
-      document.documentElement.style.setProperty("--mx", `${e.clientX}px`);
-      document.documentElement.style.setProperty("--my", `${e.clientY}px`);
     };
     const over = (e: PointerEvent) => {
       const t = (e.target as HTMLElement).closest<HTMLElement>("a, button, [data-cursor], input, textarea, label");
