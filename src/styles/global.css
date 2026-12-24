@@ -2881,24 +2881,50 @@ rect.heat:hover {
   letter-spacing: -0.04em;
   line-height: 1.05;
 }
-.journey-fig {
+.journey-stage {
+  position: relative;
+  width: min(100%, 880px);
   margin: 0 auto;
-  width: min(100%, 760px);
   border-radius: 20px;
-  overflow: hidden;
   border: 1px solid var(--line-2);
-  box-shadow: 0 30px 70px -40px rgba(10, 16, 14, 0.55);
-  background: #cfe6f4;
+  background: linear-gradient(180deg, #f6f2e6 0%, #e6e0cd 100%);
+  box-shadow: 0 30px 70px -40px rgba(10, 16, 14, 0.5);
+  overflow: hidden;
 }
-.journey-fig img {
+.climb {
   width: 100%;
   height: auto;
+}
+.cl-role {
+  font: 700 13.5px var(--sans);
+}
+.cl-sub {
+  font: 500 11.5px var(--sans);
+  opacity: 0.8;
+}
+.journey-replay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text);
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.journey-replay:hover {
+  background: var(--text);
+  color: var(--bg);
 }
 .journey-dates {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px 20px;
-  width: min(100%, 760px);
+  width: min(100%, 880px);
   margin: 22px auto 0;
   padding: 0;
   list-style: none;
