@@ -60,19 +60,20 @@ function buildScene() {
     }
   }
   outline.push({ x, y: FLOOR });
-  // the road ahead: lighter steps that keep going up and out of frame
-  const ahead: P[] = [{ x, y: FLOOR }, { x, y }];
-  for (let j = 0; j < NEXT; j++) {
-    y -= RISE;
-    ahead.push({ x, y });
-    holds.push({ x: x + 3, y });
-    x += TREAD;
-    ahead.push({ x, y });
+  // the road ahead: an endless lighter staircase. Once he is on it, it flows down like an
+  // escalator while he keeps climbing in place, so he never "arrives" and never leaves the frame.
+  const gx = x;
+  const gy = y;
+  const ahead: P[] = [{ x: gx - 2 * TREAD, y: FLOOR + 60 }];
+  for (let j = -2; j < 8; j++) {
+    const xj = gx + j * TREAD;
+    ahead.push({ x: xj, y: gy - j * RISE }, { x: xj, y: gy - (j + 1) * RISE }, { x: xj + TREAD, y: gy - (j + 1) * RISE });
   }
-  const nextLabel = { x: ahead[1].x + (NEXT * TREAD) / 2, y };
-  ahead.push({ x: W + 40, y }, { x: W + 40, y: FLOOR });
-  for (let fx = x + 3; fx <= W + 120; fx += 36) holds.push({ x: fx, y });
-  return { outline, ahead, risers, landings, holds, nextLabel };
+  ahead.push({ x: gx + 8 * TREAD, y: FLOOR + 60 });
+  const treadmillFrom = holds.length + NEXT - 3; // hold index where the world starts to flow
+  for (let j = 0; j < 400; j++) holds.push({ x: gx + j * TREAD + 3, y: gy - (j + 1) * RISE });
+  const nextLabel = { x: gx - 24, y: gy - 96 };
+  return { outline, ahead, aheadX: gx, risers, landings, holds, nextLabel, treadmillFrom };
 }
 
 const SCENE = buildScene();
@@ -160,8 +161,7 @@ function gait(t: number) {
   };
 }
 
-const END = (SCENE.holds.length - 2) * T; // he has walked out of frame by now
-const LOOP = END + 0.8;
+const FLOW_T = (SCENE.treadmillFrom - 1) * T; // time he reaches the flowing steps
 
 /**
  * Career journey: a young professional with a laptop climbs the staircase, one landing per role,
@@ -175,7 +175,7 @@ export function Journey() {
   useEffect(() => {
     const el = root.current!;
     const q = <E extends Element>(s: string) => el.querySelector<E>(s)!;
-    const man = q<SVGGElement>(".bm-man");
+    const flow = q<SVGPolygonElement>(".bm-ahead");
     const legFar = q<SVGPathElement>(".bm-legFar");
     const legNear = q<SVGPathElement>(".bm-legNear");
     const shoeFar = q<SVGGElement>(".bm-shoeFar");
@@ -206,12 +206,17 @@ export function Journey() {
     let last = performance.now();
 
     const draw = (t: number, dt: number) => {
-      const g = gait(t);
+      const raw = gait(t);
+      // after FLOW_T the steps flow toward him: shift him back by his own progress
+      const prog = Math.max(0, (t - FLOW_T) / T);
+      const ox = prog * TREAD;
+      const oy = -prog * RISE;
+      const sub = (p: P) => ({ x: p.x - ox, y: p.y - oy });
+      const g = { ...raw, hip: sub(raw.hip), near: sub(raw.near), far: sub(raw.far) };
+      const frac = prog % 1;
+      flow.setAttribute("transform", `translate(${f1(-frac * TREAD)} ${f1(frac * RISE)})`);
       lean += ((g.climbing ? 8 : 3) - lean) * Math.min(1, dt * 5);
       const hip = g.hip;
-      // fade in at the start of each loop, fade out once he has left the frame
-      const alpha = Math.min(1, t / 0.4, Math.max(0, (END - t) / 0.6) + (hip.x < W ? 1 : 0));
-      man.style.opacity = String(playing ? alpha : 1);
 
       const leg = (path: SVGPathElement, shoe: SVGGElement, heel: P, rot: number, dx: number) => {
         const ankle = { x: heel.x + 4 * Math.cos(rad(rot)) + 7 * Math.sin(rad(rot)), y: heel.y - 7 * Math.cos(rad(rot)) + 4 * Math.sin(rad(rot)) };
@@ -254,12 +259,7 @@ export function Journey() {
       const now = performance.now();
       const dt = (now - last) / 1000;
       last = now;
-      let t = playing ? (now - start) / 1000 : 0;
-      if (playing && t > LOOP) {
-        start = now; // the journey goes on: start again
-        t = 0;
-      }
-      draw(t, dt);
+      draw(playing ? (now - start) / 1000 : 0, dt);
     };
 
     replay.current = () => {
@@ -312,8 +312,8 @@ export function Journey() {
               <stop offset="1" stopColor="#e0ad3a" />
             </linearGradient>
             <linearGradient id="bm-ahead" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#1f6b5f" stopOpacity="0.35" />
-              <stop offset="1" stopColor="#1f6b5f" stopOpacity="0" />
+              <stop offset="0" stopColor="#e4f2fa" stopOpacity="0" />
+              <stop offset="1" stopColor="#e4f2fa" stopOpacity="0.85" />
             </linearGradient>
             <linearGradient id="bm-suit" x1="1" y1="0" x2="0" y2="0">
               <stop offset="0" stopColor="#2a3557" />
@@ -353,8 +353,14 @@ export function Journey() {
             <path d="M8 560 C-6 536 -8 516 -2 500 C8 520 12 540 14 560Z" />
           </g>
 
-          <polygon points={SCENE.ahead.map((p) => `${p.x},${p.y}`).join(" ")} fill="url(#bm-ahead)" stroke="#1f6b5f" strokeOpacity="0.35" strokeDasharray="5 5" />
-          <text x={SCENE.nextLabel.x} y={SCENE.nextLabel.y - 14} textAnchor="middle" className="cl-next">
+          <clipPath id="bm-ahead-clip">
+            <rect x={SCENE.aheadX} y="-75" width={W} height={FLOOR + 75} />
+          </clipPath>
+          <g clipPath="url(#bm-ahead-clip)">
+            <polygon className="bm-ahead" points={SCENE.ahead.map((p) => `${p.x},${p.y}`).join(" ")} fill="#1f6b5f" fillOpacity="0.28" stroke="#1f6b5f" strokeOpacity="0.4" strokeDasharray="5 5" />
+            <rect x={SCENE.aheadX + 40} y="-75" width={W - SCENE.aheadX} height={FLOOR + 75} fill="url(#bm-ahead)" />
+          </g>
+          <text x={SCENE.nextLabel.x} y={SCENE.nextLabel.y} textAnchor="end" className="cl-next">
             What&apos;s next →
           </text>
 
