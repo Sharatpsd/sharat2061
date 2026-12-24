@@ -52,6 +52,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
 
     const ctx = gsap.context(() => {
       gsap.set(".mono-s, .mono-m", { strokeDasharray: 1, strokeDashoffset: 1 });
+      setCountText(1);
       const tl = gsap.timeline();
       // Words: ANY PROBLEM. -> ANY STACK. -> I WILL DO IT. -> HIRE ME. (last one stays until the curtain lifts)
       const words = gsap.utils.toArray<HTMLElement>(".loader-big");
@@ -77,11 +78,11 @@ export function Loader({ onDone }: { onDone: () => void }) {
         .to(".mono-m", { strokeDashoffset: 0, duration: 1.1, ease: "power3.inOut" }, "-=0.75")
         .from(".loader-word", { yPercent: 110, duration: 0.9, stagger: 0.06 }, 0.2)
         .to(progress, {
-          v: 86,
-          duration: 1.2,
-          ease: "power2.out",
+          v: 99,
+          duration: 4.7,
+          ease: "none",
           onUpdate: () => setCountText(Math.round(progress.v)),
-        }, 0);
+        }, 0.2);
 
       ready.then(() => {
         tl.then(() => {

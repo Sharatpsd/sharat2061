@@ -162,6 +162,8 @@ export type Project = {
   description: string;
   stack: string[];
   contributions: string[];
+  /** Odoo app icon per contribution, same order (production work only). */
+  icons?: ("hrms" | "accounting" | "crm" | "inventory" | "mrp" | "purchase")[];
   links: { label: string; href: string }[];
   note?: string;
 };
@@ -170,7 +172,7 @@ export const projects: Project[] = [
   {
     id: "erp",
     index: "01",
-    kind: "Production work",
+    kind: "Production work list",
     title: "ERP automation people use",
     description:
       "Built for a real company's ERP to replace spreadsheets and manual steps.",
@@ -182,6 +184,7 @@ export const projects: Project[] = [
       "Leave, attendance and payroll reports, plus dashboards",
       "Full procurement flow for a client ERP",
     ],
+    icons: ["hrms", "accounting", "hrms", "hrms", "purchase"],
     links: [{ label: "See the full work list", href: profile.links.workList }],
   },
   {

@@ -3,6 +3,7 @@ import { projects, research, type Project } from "@/data/content";
 import { gsap, ScrollTrigger, isFinePointer, prefersReducedMotion, PLAY_ONCE } from "@/lib/motion";
 import { SectionHead } from "@/components/SectionHead";
 import { Icon } from "@/components/Icon";
+import { odooIcons } from "@/data/odooIcons";
 import { Magnetic } from "@/components/Magnetic";
 import { BiteVisual, DairyVisual, ErpVisual, ResearchVisual } from "./ProjectVisuals";
 
@@ -36,8 +37,11 @@ function ProjectPanel({ p }: { p: Project }) {
           ) : null}
           <h4 className="project-sub">Key contributions</h4>
           <ul className="project-points">
-            {p.contributions.map((c) => (
-              <li key={c}>{c}</li>
+            {p.contributions.map((c, i) => (
+              <li key={c} className={p.icons ? "has-ico" : undefined}>
+                {p.icons ? <img src={odooIcons[p.icons[i]]} alt="" width={22} height={22} /> : null}
+                {c}
+              </li>
             ))}
           </ul>
           <ul className="tags" aria-label="Technology stack">
@@ -175,7 +179,7 @@ export function Projects() {
   return (
     <section ref={root} className="section projects" id="work" aria-labelledby="work-title">
       <div className="container">
-        <SectionHead index="04" label="In production" id="work-title" title="Live ERP work." align="center" />
+        <SectionHead index="04" label="In production" id="work-title" title="Production work list." align="center" />
         <div className="project-prod">
           {production.map((p) => (
             <ProjectPanel key={p.id} p={p} />
