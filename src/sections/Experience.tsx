@@ -181,6 +181,7 @@ export function Journey() {
     const head = q<SVGGElement>(".bm-head");
     const bag = q<SVGGElement>(".bm-bag");
     const glow = q<SVGEllipseElement>(".bm-glow");
+    const shadow = q<SVGEllipseElement>(".bm-shadow");
     const labels = Array.from(el.querySelectorAll<SVGGElement>(".bm-label"));
     const lit = labels.map(() => false);
 
@@ -235,9 +236,12 @@ export function Journey() {
       leg(legFar, shoeFar, g.far, g.farRot, -2);
       leg(legNear, shoeNear, g.near, g.nearRot, 1);
 
+      const support = Math.max(g.near.y, g.far.y);
+      shadow.setAttribute("cx", f1(hip.x + 4));
+      shadow.setAttribute("cy", f1(support));
       // torso + head
       torso.setAttribute("transform", `translate(${f1(hip.x)} ${f1(hip.y)}) rotate(${f1(lean)})`);
-      head.setAttribute("transform", `translate(3 -78) rotate(${f1(-4 * ve + Math.sin(g.phase * 2) * 0.6)})`);
+      head.setAttribute("transform", `translate(3 -76.5) rotate(${f1(-4 * ve + Math.sin(g.phase * 2) * 0.6)})`);
 
       // arms: far arm swings opposite the near leg; near arm carries the briefcase
       const sh = { x: hip.x + Math.sin(rad(lean)) * SH, y: hip.y - Math.cos(rad(lean)) * SH };
@@ -366,6 +370,7 @@ export function Journey() {
             </g>
           ))}
 
+          <ellipse className="bm-shadow" rx="30" ry="4.2" fill="#0a100e" opacity="0.16" />
           <g className="bm-man">
             <path className="bm-armFar" fill="#131a2e" />
             <path className="bm-cuffFar" fill="#dcd8cf" />
@@ -386,6 +391,8 @@ export function Journey() {
               {/* jacket */}
               <path d="M-12 -77 C-14 -70 -15 -58 -14.5 -44 C-14 -30 -13.5 -14 -13 0 L-12.5 14 C-4 15.5 5 15.5 14 13.5 L14.5 0 C15 -12 15.5 -24 14.8 -36 C14.4 -46 15.5 -58 13.5 -68 C12.5 -74 9.5 -79 4 -80.5 C-2 -82 -8 -80.5 -12 -77Z" fill="url(#bm-suit)" />
               <path d="M-12 -77 C-14 -70 -15 -58 -14.5 -44 C-14 -30 -13.5 -14 -13 0 L-12.5 14 L-7 14.6 C-8.5 -10 -9 -40 -6.5 -79 Z" fill="#0f1629" opacity="0.35" />
+              <path d="M-9 -78.5 C-6 -83 0 -83.6 3.2 -81.2 L2.2 -77.2 C-1 -79.2 -5 -79 -9 -75.8Z" fill="#141c33" />
+              <path d="M-2.2 -82.2 C0 -83.2 2.6 -82.6 3.6 -81.1 L2.9 -79.6 C1 -80.6 -0.6 -80.9 -2.1 -80.6Z" fill="#f6f4ef" />
               {/* shirt, collar, tie */}
               <polygon points="2.5,-80.5 10.2,-77.2 9.2,-69.5 6,-68.5" fill="#f6f4ef" />
               <path d="M2.5 -80.5 L6.4 -74.5 L10.2 -77.2" stroke="#d9d5cb" strokeWidth="0.8" fill="none" />
@@ -400,20 +407,27 @@ export function Journey() {
               <circle cx="12" cy="-27.5" r="1.1" fill="#5d6884" />
               <path d="M-3 -10.5 L9.5 -11" stroke="#0d1426" strokeWidth="1.1" />
               <g className="bm-head">
-                <path d="M-6.5 -10.5 L4.5 -7.5 L4.5 2 L-4.5 2 Z" fill="#c98e68" />
+                <path d="M-5 -11 L3.6 -7.6 L3.4 1 L-3.6 1 Z" fill="#c48a64" />
+                <path d="M-5 -11 L-1 -9.6 L-1.4 1 L-3.6 1 Z" fill="#a9724f" opacity="0.5" />
                 <path d="M-6 -10 C-11 -15 -12 -24 -9 -30 C-5 -37 6 -38 11 -33 C13.5 -30.5 14.5 -27 14.5 -24.5 L14 -22.5 C16 -21 18.5 -19 19 -17.6 C19.2 -16.6 17.5 -16.1 15.6 -16.1 C15.9 -15 16.2 -14.1 15.9 -13.5 L15.2 -12.4 C15.9 -11.9 16 -11 15.4 -10.2 C15.4 -8.6 15 -7.2 13.6 -6.4 C11 -5 7 -5.6 3.5 -7.2 C1 -8.2 -3 -8.6 -6 -10 Z" fill="url(#bm-skin)" />
                 <path d="M3.5 -7.2 C7 -5.6 11 -5 13.6 -6.4" stroke="#b97f5c" strokeWidth="0.8" fill="none" opacity="0.7" />
-                <path d="M-1 -21 C2 -22.5 4 -20 3.2 -17.5 C2.6 -15.4 1 -14.2 -0.5 -14.6 C-1.8 -16 -2 -19.5 -1 -21Z" fill="#d79c76" />
-                <path d="M0.4 -19.6 C1.8 -19.6 2.2 -17.8 1.2 -16.6" stroke="#b97f5c" strokeWidth="0.8" fill="none" />
                 <ellipse cx="9.4" cy="-14.2" rx="2.8" ry="1.8" fill="#e99a86" opacity="0.28" />
                 <path d="M7.8 -21.6 Q9.8 -23 11.8 -21.8 Q9.8 -20.6 7.8 -21.6Z" fill="#fbfaf7" />
                 <circle cx="10.5" cy="-21.75" r="0.95" fill="#2b1d14" />
                 <path d="M7.6 -21.9 Q9.8 -23.4 12 -22" stroke="#2b1d14" strokeWidth="0.8" fill="none" strokeLinecap="round" />
                 <path d="M7 -24.7 Q10 -26.3 13.2 -25.1" stroke="#1a1411" strokeWidth="1.3" fill="none" strokeLinecap="round" />
                 <path d="M16.4 -16.3 Q17.2 -16.9 17.9 -16.6" stroke="#b97f5c" strokeWidth="0.7" fill="none" />
+                <path d="M14.2 -11.6 Q15.2 -11 15.6 -11.8" stroke="#c07a68" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+                <path d="M14 -22.5 C15.6 -20.8 17.6 -19.2 18.2 -17.9" stroke="#d29672" strokeWidth="0.7" fill="none" opacity="0.6" />
                 <path d="M13.2 -12.7 Q14.5 -11.9 15.6 -12.9" stroke="#9a5444" strokeWidth="0.95" fill="none" strokeLinecap="round" />
-                <path d="M-9 -24 C-12 -33 -4 -39.5 4.5 -39 C10.5 -38.8 15.5 -35 15 -29.5 C13 -31.5 10 -32.8 6.5 -32.6 C8.5 -31.6 9.8 -30.4 10.2 -29.2 C6 -31 1.5 -30.8 -1.5 -29 C-3 -27 -4 -24.5 -4.3 -21.5 L-6 -19.5 C-8 -20.5 -8.8 -22 -9 -24Z" fill="#1a1411" />
-                <path d="M0 -36.6 C4 -37.6 9 -36.6 12 -33.6" stroke="#4a3b31" strokeWidth="1" fill="none" opacity="0.8" strokeLinecap="round" />
+                <path d="M14.5 -28.5 C15.5 -34 11 -40.8 3 -41 C-5 -41.2 -12 -36.5 -13.2 -28.5 C-13.8 -22 -11.8 -16 -7.6 -12 L-5.4 -13.4 C-5 -16.2 -4 -18.6 -2.6 -20.7 C-1 -22.7 1.5 -23.1 3.2 -22.5 L3.6 -17.6 L5 -17.9 L5.4 -24.3 C7 -27.6 10 -29.7 14.5 -28.5Z" fill="#1a1411" />
+                <path d="M-10.5 -31 C-6 -38 4 -40 11.5 -35.5" stroke="#3b2e25" strokeWidth="0.9" fill="none" strokeLinecap="round" opacity="0.85" />
+                <path d="M-12 -25 C-11 -31 -6 -35.5 0 -36.6" stroke="#2e231c" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+                <path d="M-11 -19 C-11.5 -24 -9.5 -28 -6 -30.5" stroke="#2e231c" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+                <path d="M-1.5 -39.6 C2.5 -37.2 6.5 -35.6 11 -34.4" stroke="#0e0a08" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+                <path d="M1 -40.2 C5.5 -40.4 10 -38.6 12.6 -35.6" stroke="#5a483b" strokeWidth="0.9" fill="none" strokeLinecap="round" opacity="0.7" />
+                <path d="M-1 -21 C2 -22.5 4 -20 3.2 -17.5 C2.6 -15.4 1 -14.2 -0.5 -14.6 C-1.8 -16 -2 -19.5 -1 -21Z" fill="#d79c76" />
+                <path d="M0.4 -19.6 C1.8 -19.6 2.2 -17.8 1.2 -16.6" stroke="#b97f5c" strokeWidth="0.8" fill="none" />
               </g>
             </g>
 
