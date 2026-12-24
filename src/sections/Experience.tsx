@@ -55,7 +55,7 @@ const rest = (i: number) => XS[i] - 34; // where he stands before climbing onto 
 
 /**
  * Career journey: a developer in a navy suit climbs four steps (Backend -> Full Stack -> ERP -> Junior
- * Software Engineer), tired and sweating on the way, and stands proud on the golden one.
+ * Software Engineer), smiling and composed all the way, and stands proud on the golden one.
  * Pure SVG + GSAP (two-bone IK for legs and arms), so it stays smooth and crisp at any size.
  */
 export function Journey() {
@@ -100,10 +100,10 @@ export function Journey() {
 
       const lb = ik(hx - 2, hy, st.fLx, st.fLy, L, L, "right");
       legB.setAttribute("d", `M${hx - 2} ${hy}L${lb.kx} ${lb.ky}L${lb.ex} ${lb.ey}`);
-      shoeB.setAttribute("transform", `translate(${lb.ex + 5} ${lb.ey - 2})`);
+      shoeB.setAttribute("transform", `translate(${lb.ex + 5} ${lb.ey - 2}) rotate(${(Math.atan2(lb.ey - lb.ky, lb.ex - lb.kx) * 180 / Math.PI - 90) * 0.7})`);
       const lf = ik(hx + 2, hy, st.fRx, st.fRy, L, L, "right");
       legF.setAttribute("d", `M${hx + 2} ${hy}L${lf.kx} ${lf.ky}L${lf.ex} ${lf.ey}`);
-      shoeF.setAttribute("transform", `translate(${lf.ex + 5} ${lf.ey - 2})`);
+      shoeF.setAttribute("transform", `translate(${lf.ex + 5} ${lf.ey - 2}) rotate(${(Math.atan2(lf.ey - lf.ky, lf.ex - lf.kx) * 180 / Math.PI - 90) * 0.7})`);
 
       const ab = ik(shx - 3, shy, shx + st.bhx, shy + st.bhy, A, A, "down");
       armB.setAttribute("d", `M${shx - 3} ${shy}L${ab.kx} ${ab.ky}L${ab.ex} ${ab.ey}`);
@@ -119,63 +119,41 @@ export function Journey() {
     tlRef.current = tl;
 
     const carry = { bhx: -4, bhy: 46, fhx: 16, fhy: 42, lap: 8 };
-    const tiredHands = { bhx: 2, bhy: 52, fhx: 8, fhy: 50, lap: 70 };
 
-    const arc = (at: number, key: "fL" | "fR", x: number, y: number, dur: number, lift = 12) => {
-      tl.to(st, { [`${key}x`]: x, duration: dur, ease: "power1.inOut" }, at);
-      tl.to(st, { [`${key}y`]: Math.min(y, GROUND) - lift, duration: dur * 0.5, ease: "power2.out" }, at);
-      tl.to(st, { [`${key}y`]: y, duration: dur * 0.5, ease: "power2.in" }, at + dur * 0.5);
-    };
-
-    const sweat = (at: number, n = 3) => {
-      const drops = el.querySelectorAll<SVGElement>(".cl-sweat");
-      for (let i = 0; i < n; i++) {
-        const d = drops[i % drops.length];
-        tl.fromTo(d, { autoAlpha: 0, y: 0 }, { autoAlpha: 1, y: 6, duration: 0.15 }, at + i * 0.22)
-          .to(d, { y: 34, autoAlpha: 0, duration: 0.55, ease: "power1.in" }, at + i * 0.22 + 0.15);
-      }
-    };
-
-    const stand = (at: number, hx: number, surface: number) => {
-      tl.to(st, { hx, hy: surface - HIP, lean: 4, tilt: 0, ...carry, breath: 0.6, duration: 0.4, ease: "power2.out" }, at);
-      tl.to(st, { fLx: hx - 9, fLy: surface, fRx: hx + 11, fRy: surface, duration: 0.4, ease: "power2.out" }, at);
+    const arc = (at: number, key: "fL" | "fR", x: number, y: number, dur: number, lift = 12, xEase = "sine.inOut") => {
+      tl.to(st, { [`${key}x`]: x, duration: dur, ease: xEase }, at);
+      tl.to(st, { [`${key}y`]: Math.min(y, GROUND) - lift, duration: dur * 0.5, ease: "sine.out" }, at);
+      tl.to(st, { [`${key}y`]: y, duration: dur * 0.5, ease: "sine.in" }, at + dur * 0.5);
     };
 
     const walk = (at: number, surface: number, from: number, to: number) => {
-      const stride = 24;
+      const stride = 26;
       const n = Math.max(2, Math.round((to - from) / stride));
-      const dur = (to - from) / 120; // ~120 units per second
+      const dur = (to - from) / 105; // ~105 units per second, an easy stroll
       const per = dur / n;
       tl.set(st, { walk: 1 }, at);
-      tl.to(st, { hx: to, lean: 8, duration: dur, ease: "none" }, at);
+      tl.to(st, { hx: to, lean: 5, duration: dur, ease: "none" }, at);
       for (let k = 0; k < n; k++) {
         const px = from + ((k + 1) / n) * (to - from);
         arc(at + k * per, k % 2 === 0 ? "fR" : "fL", px + (k % 2 === 0 ? 11 : -9), surface, per * 1.1, 9);
+        tl.to(st, { bhx: k % 2 === 0 ? 12 : -8, duration: per, ease: "sine.inOut" }, at + k * per);
       }
       tl.set(st, { walk: 0 }, at + dur);
       return dur;
     };
 
+    // One calm, confident stair: lead foot up, body rises smoothly, trailing foot follows.
     const climb = (at: number, i: number) => {
-      const Sa = i === 0 ? GROUND : TOPS[i - 1];
       const Tb = TOPS[i];
       const E = XS[i];
-      // a: brace, hand on thigh
-      tl.to(st, { lean: 14, tilt: 6, bhx: 20, bhy: 50, breath: 1.4, duration: 0.3, ease: "power2.out" }, at);
-      // b: front foot onto the step
-      arc(at + 0.3, "fR", E + 22, Tb, 0.5, 26);
-      tl.to(st, { hx: E - 16, hy: Sa - 66, lean: 22, duration: 0.5, ease: "power2.inOut" }, at + 0.3);
-      // c: heave up
-      tl.to(st, { hx: E + 10, hy: Tb - 68, lean: 28, tilt: 14, duration: 0.55, ease: "power2.inOut" }, at + 0.85);
-      tl.to(st, { fLx: E - 2, fLy: Tb - 24, duration: 0.55, ease: "power2.inOut" }, at + 0.85);
-      // d: back foot lands
-      arc(at + 1.4, "fL", E + 8, Tb, 0.3, 8);
-      // e: exhausted, hands on knees, sweating
-      tl.to(st, { hx: E + 16, hy: Tb - 68, lean: 32, tilt: 24, ...tiredHands, breath: 3.4, duration: 0.45, ease: "power2.out" }, at + 1.65);
-      sweat(at + 1.7, 4);
-      // f: straighten up
-      stand(at + 2.7, E + 16, Tb);
-      return 3.1;
+      tl.to(st, { lean: 9, tilt: -2, duration: 0.3, ease: "sine.inOut" }, at);
+      tl.to(st, { bhx: 14, bhy: 44, duration: 0.5, ease: "sine.inOut" }, at + 0.1);
+      arc(at + 0.1, "fR", E + 20, Tb, 0.55, 26);
+      tl.to(st, { hx: E + 14, hy: Tb - HIP, lean: 7, duration: 0.85, ease: "sine.inOut" }, at + 0.4);
+      arc(at + 0.4, "fL", E + 6, Tb, 0.7, 22, "power3.out");
+      tl.to(st, { bhx: -6, bhy: 46, duration: 0.5, ease: "sine.inOut" }, at + 0.6);
+      tl.to(st, { lean: 4, tilt: 0, ...carry, duration: 0.3, ease: "sine.out" }, at + 1.25);
+      return 1.55;
     };
 
     // steps rise first, labels brighten as he reaches them
@@ -255,7 +233,7 @@ export function Journey() {
           className="climb"
           viewBox="0 -70 800 540"
           role="img"
-          aria-label="Animated illustration: a developer in a navy suit carrying a laptop climbs four steps, Backend Developer, Full Stack Developer, ERP Developer and Junior Software Engineer, tired and sweating, then stands proudly on the golden step."
+          aria-label="Animated illustration: a developer in a navy suit carrying a laptop climbs four steps, Backend Developer, Full Stack Developer, ERP Developer and Junior Software Engineer, smiling and composed, then stands proudly on the golden step."
         >
           <defs>
             <linearGradient id="cl-green" x1="0" y1="0" x2="0" y2="1">
@@ -290,44 +268,40 @@ export function Journey() {
           <line x1="0" y1={GROUND} x2="800" y2={GROUND} stroke="rgba(10,16,14,0.35)" strokeWidth="2" />
 
           <g className="cl-fig">
-            <path className="cl-armB" fill="none" stroke="#14213c" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+            <path className="cl-armB" fill="none" stroke="#14213c" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
             <circle className="cl-handB" r="4.6" fill="#e0a67c" />
-            <path className="cl-legB" fill="none" stroke="#14213c" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+            <path className="cl-legB" fill="none" stroke="#14213c" strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" />
             <g className="cl-shoeB">
               <ellipse cx="0" cy="0" rx="11" ry="4.6" fill="#0d1220" />
             </g>
-            <path className="cl-legF" fill="none" stroke="#1b2a4a" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+            <path className="cl-legF" fill="none" stroke="#1b2a4a" strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" />
             <g className="cl-shoeF">
               <ellipse cx="0" cy="0" rx="11" ry="4.6" fill="#0d1220" />
             </g>
 
             <g className="cl-torso">
-              <rect x="-13" y="-62" width="26" height="66" rx="11" fill="#1b2a4a" />
-              <polygon points="-1,-61 9,-61 5,-36" fill="#f4f1ea" />
-              <polygon points="4,-58 8,-58 9,-38 6.5,-32 4,-38" fill="#d6b36a" />
-              <path d="M-1 -61 L-5 -40 L5 -36 Z" fill="#14213c" opacity="0.55" />
+              <path d="M-14 -57 Q-15 -62 -8 -62 L9 -62 Q15 -62 14 -56 L12 1 Q0 5 -12 1 Z" fill="#1b2a4a" />
+              <polygon points="-3,-61 8,-61 2.5,-35" fill="#f6f3ec" />
+              <polygon points="2,-58 6,-58 7,-39 4.5,-33 2,-39" fill="#d6b36a" />
+              <path d="M-3 -61 L-8 -40 L-1 -28" stroke="#0f1a33" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+              <path d="M9 -61 L12 -40 L6 -30" stroke="#0f1a33" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity="0.7" />
+              <circle cx="-3" cy="-20" r="1.2" fill="#8d97ad" />
+              <polygon points="-11,-47 -5,-48 -5,-44 -11,-43" fill="#f6f3ec" />
               <g className="cl-head">
                 <rect x="-4" y="-6" width="9" height="10" rx="3" fill="#d49a70" />
-                <circle cx="2" cy="-17" r="15" fill="#e0a67c" />
-                <circle cx="-11" cy="-15" r="3.4" fill="#d49a70" />
-                <path d="M-13 -20 C-14 -36 12 -38 17 -24 C12 -28 4 -28 -2 -25 C-6 -23 -10 -21 -13 -20Z" fill="#15110f" />
-                <circle cx="10" cy="-16" r="1.9" fill="#15110f" />
-                <path d="M6 -21 L13 -22" stroke="#15110f" strokeWidth="1.6" strokeLinecap="round" />
-                <path d="M7 -8 Q11 -6 14 -9" stroke="#8a4b3a" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                {[0, 1, 2, 3].map((k) => (
-                  <path
-                    key={k}
-                    className="cl-sweat"
-                    d="M0 0 C2 4 4 6 0 9 C-4 6 -2 4 0 0Z"
-                    transform={`translate(${[-10, 14, -14, 16][k]} ${[-30, -28, -14, -12][k]})`}
-                    fill="#9fd3ee"
-                    opacity="0"
-                  />
-                ))}
+                <ellipse cx="2" cy="-18" rx="13.5" ry="15.5" fill="#e6ac82" />
+                <ellipse cx="-11" cy="-16" rx="2.6" ry="3.6" fill="#d49a70" />
+                <path d="M-12.5 -22 C-15 -38 13 -41 16.5 -25 C12 -31 5 -31 -1 -28 C-6 -26 -10 -25 -12.5 -22Z" fill="#15110f" />
+                <ellipse cx="9" cy="-19" rx="1.6" ry="2.1" fill="#15110f" />
+                <circle cx="9.5" cy="-19.8" r="0.6" fill="#fff" />
+                <path d="M5.5 -24 Q9.5 -26.5 13 -24" stroke="#15110f" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                <path d="M13.5 -17 Q16.5 -13.5 13.5 -12.5" stroke="#c98b62" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+                <ellipse cx="6" cy="-11" rx="3.2" ry="2" fill="#ef9d8c" opacity="0.45" />
+                <path d="M5.5 -9 Q10.5 -3 15.5 -9.5 Z" fill="#fff" stroke="#8a4b3a" strokeWidth="1.2" strokeLinejoin="round" />
               </g>
             </g>
 
-            <path className="cl-armF" fill="none" stroke="#1b2a4a" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+            <path className="cl-armF" fill="none" stroke="#1b2a4a" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
             <circle className="cl-handF" r="4.8" fill="#e0a67c" />
             <g className="cl-laptop">
               <rect x="-14" y="-17" width="28" height="19" rx="2.5" fill="#c9ccd2" stroke="#7d828c" strokeWidth="1.2" />
