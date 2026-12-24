@@ -2902,6 +2902,23 @@ rect.heat:hover {
   font: 500 11.5px var(--sans);
   opacity: 0.8;
 }
+.cl-next {
+  font: italic 600 13px var(--sans);
+  fill: #1f6b5f;
+  opacity: 0.75;
+}
+.cl-now {
+  font: 700 9px var(--mono);
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+}
+.bm-cloud {
+  animation: bm-drift 38s ease-in-out infinite alternate;
+}
+@keyframes bm-drift {
+  from { transform: translateX(-24px); }
+  to { transform: translateX(24px); }
+}
 .journey-replay {
   position: absolute;
   top: 12px;
