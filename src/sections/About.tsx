@@ -1,6 +1,7 @@
 import { about, profile } from "@/data/content";
 import { SectionHead } from "@/components/SectionHead";
 import { SplitText } from "@/components/SplitText";
+import { Journey } from "@/sections/Experience";
 import city640 from "@/assets/img/city-640.webp";
 import city1100 from "@/assets/img/city-1100.webp";
 
@@ -70,6 +71,8 @@ export function About() {
             </div>
           ))}
         </dl>
+
+        <Journey />
       </div>
     </section>
   );

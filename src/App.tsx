@@ -4,13 +4,10 @@ import { initReveals } from "@/lib/reveals";
 import { Loader } from "@/components/Loader";
 import { Cursor } from "@/components/Cursor";
 import { Nav } from "@/components/Nav";
-import { SpiderMan } from "@/components/SpiderMan";
 import { Hero } from "@/sections/Hero";
 import { About } from "@/sections/About";
 import { ErpGalaxy } from "@/sections/ErpGalaxy";
-import { Experience } from "@/sections/Experience";
 import { Projects } from "@/sections/Projects";
-import { Services } from "@/sections/Services";
 import { Education } from "@/sections/Education";
 import { Activity } from "@/sections/Activity";
 import { Contact } from "@/sections/Contact";
@@ -45,15 +42,12 @@ export default function App() {
       <Cursor />
       <div className="grain" aria-hidden="true" />
       <Nav />
-      <SpiderMan ready={ready} />
       <main id="main" ref={main}>
         <Hero ready={ready} />
         <About />
         <ErpGalaxy />
         <Activity />
-        <Experience />
         <Projects />
-        <Services />
         <Education />
         <Contact />
       </main>

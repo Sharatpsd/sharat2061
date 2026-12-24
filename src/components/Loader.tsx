@@ -5,11 +5,11 @@ import { Monogram } from "./Monogram";
 // Intro words: each one gets its own backdrop (bg / ink / accent colour).
 type Word = { text: string; bg: string; ink: string; accent: string; size?: string };
 const WORDS: readonly Word[] = [
-  { text: "ANY PROBLEM.", bg: "#0b0b0c", ink: "#f2efe9", accent: "#ff6a3d" },
-  { text: "ANY STACK.", bg: "#ff6a3d", ink: "#0b0b0c", accent: "#0b0b0c" },
-  { text: "GIVE ME YOUR REQUIREMENT.", bg: "#1a1a1d", ink: "#f2efe9", accent: "#ff6a3d", size: "clamp(1.6rem, 6.4vw, 6rem)" },
-  { text: "I WILL DO IT.", bg: "#f2efe9", ink: "#0b0b0c", accent: "#ff6a3d" },
-  { text: "HIRE ME.", bg: "#0b0b0c", ink: "#f2efe9", accent: "#ff6a3d" },
+  { text: "ANY PROBLEM.", bg: "#0a100e", ink: "#ebe7da", accent: "#d6b36a" },
+  { text: "ANY STACK.", bg: "#d6b36a", ink: "#0a100e", accent: "#0a100e" },
+  { text: "GIVE ME YOUR REQUIREMENT.", bg: "#17221d", ink: "#ebe7da", accent: "#d6b36a", size: "clamp(1.6rem, 6.4vw, 6rem)" },
+  { text: "I WILL DO IT.", bg: "#ebe7da", ink: "#0a100e", accent: "#d6b36a" },
+  { text: "HIRE ME.", bg: "#0a100e", ink: "#ebe7da", accent: "#d6b36a" },
 ];
 
 /**
@@ -91,7 +91,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
             // Netflix-style handover: the final word zooms toward the viewer and the page shows through it.
             .to(".loader-word, .loader-count, .loader-mark", { autoAlpha: 0, duration: 0.25, ease: "power1.in" })
             .to(".loader-big-wrap", { scale: 22, duration: 1.05, ease: "expo.in", transformOrigin: "50% 52%" }, "<0.05")
-            .to(el, { backgroundColor: "rgba(11,11,12,0)", duration: 0.5, ease: "power1.in" }, "-=0.55")
+            .to(el, { backgroundColor: "rgba(10, 16, 14, 0)", duration: 0.5, ease: "power1.in" }, "-=0.55")
             .to(".loader-big-wrap", { autoAlpha: 0, duration: 0.3, ease: "power1.out" }, "-=0.3");
         });
       });

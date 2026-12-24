@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { erp } from "@/data/content";
 import { SectionHead } from "@/components/SectionHead";
+import { odooIcons, type OdooIcon } from "@/data/odooIcons";
 
 const inner = erp.modules.slice(0, 3);
-const outer = [...erp.modules.slice(3), { name: "Custom modules", short: "Custom", body: "" }];
+const outer = [...erp.modules.slice(3), { name: "Custom modules", short: "Custom", icon: undefined as OdooIcon | undefined, body: "" }];
 
 /**
  * "Galaxy" of Odoo modules orbiting the ERP core. Pure CSS animation; labels
@@ -12,14 +13,17 @@ const outer = [...erp.modules.slice(3), { name: "Custom modules", short: "Custom
 export function ErpGalaxy() {
   const [active, setActive] = useState<string | null>(null);
 
-  const node = (m: { name: string; short: string }, i: number, count: number, offset: number) => (
+  const node = (m: { name: string; short: string; icon?: OdooIcon }, i: number, count: number, offset: number) => (
     <div
       key={m.name}
       className={`gx-node gx-core-node${active === m.name ? " is-on" : ""}`}
       style={{ ["--a" as string]: `${(i * 360) / count + offset}deg` }}
     >
       <span className="gx-pos">
-        <span className="gx-label">{m.short}</span>
+        <span className="gx-label">
+          {m.icon ? <img className="gx-ico" src={odooIcons[m.icon]} alt="" width={18} height={18} /> : null}
+          {m.short}
+        </span>
       </span>
     </div>
   );
@@ -33,16 +37,15 @@ export function ErpGalaxy() {
             label="ERP expertise"
             id="erp-title"
             title="Every core Odoo module."
-            lede="I look after HR for a whole company and work across all of these modules."
           />
           <ul className="erp-core-list" onMouseLeave={() => setActive(null)}>
-            {erp.modules.map((m, i) => (
+            {erp.modules.map((m) => (
               <li
                 key={m.name}
                 className={`reveal${active === m.name ? " is-on" : ""}`}
                 onMouseEnter={() => setActive(m.name)}
               >
-                <span className="erp-core-index">0{i + 1}</span>
+                <img className="erp-core-ico" src={odooIcons[m.icon]} alt="" width={34} height={34} />
                 <div>
                   <h3>{m.name}</h3>
                   <p>{m.body}</p>
@@ -50,7 +53,6 @@ export function ErpGalaxy() {
               </li>
             ))}
           </ul>
-          <p className="erp-related reveal">{erp.customization}</p>
         </div>
 
         <div className="galaxy-wrap reveal">

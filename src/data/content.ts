@@ -23,7 +23,6 @@ export const nav = [
   { id: "about", label: "About" },
   { id: "erp", label: "ERP" },
   { id: "activity", label: "GitHub" },
-  { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -44,14 +43,13 @@ export const about = {
 
 export const erp = {
   modules: [
-    { name: "HRMS", short: "HRMS", body: "Employees, attendance, leave, payroll." },
-    { name: "Accounting & Invoicing", short: "Accounting", body: "Accounts, invoices, payments, reports." },
-    { name: "Sales & CRM", short: "Sales & CRM", body: "Leads, quotes, orders, customers." },
-    { name: "Inventory & Purchase", short: "Inventory", body: "Stock, vendors, purchase orders." },
-    { name: "Manufacturing (MRP)", short: "MRP", body: "BoMs, work orders, production." },
-    { name: "Procurement", short: "Procurement", body: "Requisitions, approvals, KPIs." },
+    { name: "HRMS", icon: "hrms" as const, short: "HRMS", body: "Employees, attendance, leave, payroll." },
+    { name: "Accounting & Invoicing", icon: "accounting" as const, short: "Accounting", body: "Accounts, invoices, payments, reports." },
+    { name: "Sales & CRM", icon: "crm" as const, short: "Sales & CRM", body: "Leads, quotes, orders, customers." },
+    { name: "Inventory & Purchase", icon: "inventory" as const, short: "Inventory", body: "Stock, vendors, purchase orders." },
+    { name: "Manufacturing (MRP)", icon: "mrp" as const, short: "MRP", body: "BoMs, work orders, production." },
+    { name: "Procurement", icon: "purchase" as const, short: "Procurement", body: "Requisitions, approvals, KPIs." },
   ],
-  customization: "Odoo can't do it out of the box? I build it: screens, reports, workflows, integrations.",
 };
 
 export type Role = {
@@ -175,7 +173,7 @@ export const projects: Project[] = [
     kind: "Production work",
     title: "ERP automation people use",
     description:
-      "Built for a real company's ERP to replace spreadsheets and manual steps. Code is private.",
+      "Built for a real company's ERP to replace spreadsheets and manual steps.",
     stack: ["Odoo 19", "Python", "OWL", "XML", "PostgreSQL"],
     contributions: [
       "Final settlement for leavers, auto-calculated with a printable bill",
@@ -185,11 +183,10 @@ export const projects: Project[] = [
       "Full procurement flow for a client ERP",
     ],
     links: [{ label: "See the full work list", href: profile.links.workList }],
-    note: "Source code, screenshots and business data stay private.",
   },
   {
     id: "bite",
-    index: "02",
+    index: "01",
     kind: "Full-stack web app",
     title: "Bite — Food Delivery App",
     description:
@@ -207,7 +204,7 @@ export const projects: Project[] = [
   },
   {
     id: "dairy",
-    index: "03",
+    index: "02",
     kind: "Full-stack web app",
     title: "Daily Dairy Shop",
     description:
@@ -224,23 +221,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "odoo",
-    index: "04",
-    kind: "ERP module",
-    title: "Odoo Employee Management",
-    description:
-      "Custom Odoo 19 module for employees, with its own business workflows.",
-    stack: ["Odoo 19", "Python", "XML", "PostgreSQL", "Odoo ORM"],
-    contributions: [
-      "Employees, departments, attendance, leave",
-      "Multi-step approvals",
-      "Kanban, list, form views and dashboards",
-    ],
-    links: [{ label: "Source code", href: "https://github.com/Sharatpsd/odoo-employee-management" }],
-  },
-  {
     id: "research",
-    index: "05",
+    index: "03",
     kind: "Research · Thesis",
     title: "Explainable Deep Learning for Eye Disease Classification",
     description:
@@ -263,15 +245,6 @@ export const research = {
   accuracy: 84.95,
   classes: ["Normal", "Diabetes", "Glaucoma", "Cataract", "AMD", "Hypertension", "Myopia", "Other"],
 };
-
-export const services = [
-  { title: "ERP & Odoo", body: "Custom modules and rules that fit how you work." },
-  { title: "Backend & APIs", body: "Clean, secure Python and Django." },
-  { title: "Full-stack apps", body: "Django back, React front, end to end." },
-  { title: "Dashboards", body: "Numbers your team reads at a glance." },
-  { title: "Automation", body: "Approvals and alerts replace manual work." },
-  { title: "Something else?", body: "Strange problem? I'll find the stack." },
-];
 
 export const education = [
   {
@@ -299,14 +272,11 @@ export const education = [
 export const repoNotes: Record<string, string> = {
   "Food-Delivery-App-":
     "Bite — full-stack food delivery platform with Django REST Framework, React, JWT authentication and role-based dashboards.",
-  "odoo-employee-management":
-    "Custom Odoo 19 module for employees, departments, attendance, leave, documents, assets and approval workflows.",
 };
 
 // Repositories highlighted in the development activity section.
 export const featuredRepos = [
   "Food-Delivery-App-",
-  "odoo-employee-management",
   "Explainable-Ocular-Disease-Classification-",
   "django-realtime-chat-api",
   "DailyDairyShop",

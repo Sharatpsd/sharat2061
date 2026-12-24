@@ -106,44 +106,40 @@ export function Hero({ ready }: { ready: boolean }) {
           <p className="hero-tagline hero-reveal">{profile.tagline}</p>
           <div className="hero-ctas hero-reveal">
             <Magnetic>
-              <a href="#work" className="btn btn-primary" data-sm="work">
+              <a href="#work" className="btn btn-primary">
                 See my work
                 <Icon name="arrow" />
               </a>
             </Magnetic>
             <Magnetic>
-              <a href="#contact" className="btn btn-ghost" data-sm="contact">
+              <a href="#contact" className="btn btn-ghost">
                 <Icon name="mail" size={16} />
                 Contact me
               </a>
             </Magnetic>
             <Magnetic>
-              <a className="btn btn-ghost btn-resume" href={profile.links.resume} target="_blank" rel="noopener noreferrer" data-sm="resume">
+              <a className="btn btn-ghost btn-resume" href={profile.links.resume} target="_blank" rel="noopener noreferrer">
                 <Icon name="download" size={16} />
                 Download resume
                 <span className="btn-tag">PDF</span>
               </a>
             </Magnetic>
           </div>
-          <p className="hero-hint hero-reveal">
-            <Icon name="spark" size={14} />
-            Go on, click a button. Spidey swings to it.
-          </p>
           <ul className="hero-social hero-reveal" aria-label="Find me online">
             <li>
-              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" data-sm="github">
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
                 <Icon name="github" size={17} />
                 GitHub
               </a>
             </li>
             <li>
-              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" data-sm="linkedin">
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
                 <Icon name="linkedin" size={16} />
                 LinkedIn
               </a>
             </li>
             <li>
-              <a href={`mailto:${profile.email}`} data-sm="mail">
+              <a href={`mailto:${profile.email}`}>
                 <Icon name="mail" size={17} />
                 {profile.email}
               </a>

@@ -1,4 +1,5 @@
 import { research } from "@/data/content";
+import { odooIcons } from "@/data/odooIcons";
 import bite960 from "@/assets/img/bite-960.webp";
 import bite1600 from "@/assets/img/bite-1600.webp";
 import dairy960 from "@/assets/img/dairy-960.webp";
@@ -56,67 +57,14 @@ export function DairyVisual() {
   );
 }
 
-const steps = ["Draft", "Manager", "HR", "Approved"];
-
-export function OdooVisual() {
-  return (
-    <div className="odoo" aria-hidden="true">
-      <BrowserChrome url="odoo / employee_management">
-        <div className="odoo-app">
-          <div className="odoo-top">
-            <span className="odoo-crumb">Employees</span>
-            <span className="odoo-search" />
-            <span className="odoo-views">
-              <i className="on" />
-              <i />
-              <i />
-            </span>
-          </div>
-          <div className="odoo-body">
-            <aside className="odoo-side">
-              {["Departments", "Designations", "Attendance", "Leave", "Documents", "Assets"].map((s, i) => (
-                <span key={s} className={i === 0 ? "on" : undefined}>
-                  {s}
-                </span>
-              ))}
-            </aside>
-            <div className="odoo-kanban">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div className="odoo-card" key={i} style={{ ["--i" as string]: i }}>
-                  <span className="odoo-avatar" />
-                  <span className="odoo-lines">
-                    <i />
-                    <i />
-                  </span>
-                  <span className={`odoo-tag t${i % 3}`} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </BrowserChrome>
-      <div className="flow">
-        <span className="flow-title">Approval workflow</span>
-        <ol>
-          {steps.map((s, i) => (
-            <li key={s} style={{ ["--i" as string]: i }}>
-              {s}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-}
-
 const modules = [
-  { label: "HRMS", x: 50, y: 12 },
-  { label: "Accounting", x: 88, y: 30 },
-  { label: "Sales & CRM", x: 88, y: 70 },
-  { label: "Manufacturing", x: 50, y: 88 },
-  { label: "Inventory & Purchase", x: 12, y: 70 },
-  { label: "Procurement", x: 12, y: 30 },
-];
+  { label: "HRMS", icon: "hrms", x: 50, y: 12 },
+  { label: "Accounting", icon: "accounting", x: 88, y: 30 },
+  { label: "Sales & CRM", icon: "crm", x: 88, y: 70 },
+  { label: "Manufacturing", icon: "mrp", x: 50, y: 88 },
+  { label: "Inventory", icon: "inventory", x: 12, y: 70 },
+  { label: "Procurement", icon: "purchase", x: 12, y: 30 },
+] as const;
 
 export function ErpVisual() {
   return (
@@ -133,16 +81,10 @@ export function ErpVisual() {
       </div>
       {modules.map((m, i) => (
         <span key={m.label} className="erp-node" style={{ left: `${m.x}%`, top: `${m.y}%`, ["--i" as string]: i }}>
+          <img src={odooIcons[m.icon]} alt="" width={40} height={40} />
           {m.label}
         </span>
       ))}
-      <span className="erp-lock">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <rect x="5" y="11" width="14" height="9" rx="2" />
-          <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-        </svg>
-        Code is private · illustration
-      </span>
     </div>
   );
 }

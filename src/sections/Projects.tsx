@@ -4,12 +4,11 @@ import { gsap, ScrollTrigger, isFinePointer, prefersReducedMotion, PLAY_ONCE } f
 import { SectionHead } from "@/components/SectionHead";
 import { Icon } from "@/components/Icon";
 import { Magnetic } from "@/components/Magnetic";
-import { BiteVisual, DairyVisual, ErpVisual, OdooVisual, ResearchVisual } from "./ProjectVisuals";
+import { BiteVisual, DairyVisual, ErpVisual, ResearchVisual } from "./ProjectVisuals";
 
 const visuals: Record<string, () => JSX.Element> = {
   bite: BiteVisual,
   dairy: DairyVisual,
-  odoo: OdooVisual,
   erp: ErpVisual,
   research: ResearchVisual,
 };
@@ -46,7 +45,6 @@ function ProjectPanel({ p }: { p: Project }) {
               <li key={t}>{t}</li>
             ))}
           </ul>
-          {p.note ? <p className="project-note">{p.note}</p> : null}
           {p.links.length ? (
             <div className="project-links">
               {p.links.map((l, i) => (
@@ -76,6 +74,9 @@ function ProjectPanel({ p }: { p: Project }) {
   );
 }
 
+const production = projects.filter((p) => p.id === "erp");
+const fullstack = projects.filter((p) => p.id !== "erp");
+
 export function Projects() {
   const root = useRef<HTMLElement>(null);
 
@@ -89,7 +90,7 @@ export function Projects() {
 
       // Desktop: panels pin and stack; each one recedes as the next slides over it.
       mm.add("(min-width: 961px)", () => {
-        const panels = gsap.utils.toArray<HTMLElement>(".project");
+        const panels = gsap.utils.toArray<HTMLElement>(".projects-stack .project");
         panels.forEach((panel, i) => {
           const card = panel.querySelector(".project-card")!;
           const shade = panel.querySelector(".project-shade")!;
@@ -174,17 +175,16 @@ export function Projects() {
   return (
     <section ref={root} className="section projects" id="work" aria-labelledby="work-title">
       <div className="container">
-        <SectionHead
-          index="05"
-          label="Selected work"
-          id="work-title"
-          title="Featured projects."
-          align="center"
-          lede="ERP in production, two web apps, an Odoo module, one paper."
-        />
+        <SectionHead index="04" label="In production" id="work-title" title="Live ERP work." align="center" />
+        <div className="project-prod">
+          {production.map((p) => (
+            <ProjectPanel key={p.id} p={p} />
+          ))}
+        </div>
+        <SectionHead index="05" label="Full-stack projects" id="fullstack-title" title="Apps I built end to end." align="center" />
       </div>
       <div className="projects-stack container">
-        {projects.map((p) => (
+        {fullstack.map((p) => (
           <ProjectPanel key={p.id} p={p} />
         ))}
       </div>
