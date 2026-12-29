@@ -161,45 +161,18 @@ export type Project = {
   title: string;
   description: string;
   stack: string[];
-  contributions: string[];
-  /** Odoo app icon per contribution, same order (production work only). */
-  icons?: ("hrms" | "accounting" | "crm" | "inventory" | "mrp" | "purchase")[];
   links: { label: string; href: string }[];
-  note?: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "erp",
-    index: "01",
-    kind: "Production work list",
-    title: "ERP automation people use",
-    description:
-      "Built for a real company's ERP to replace spreadsheets and manual steps.",
-    stack: ["Odoo 19", "Python", "OWL", "XML", "PostgreSQL"],
-    contributions: [
-      "Final settlement for leavers, auto-calculated with a printable bill",
-      "Cheque register with print designer and amount in words",
-      "Self-service salary and tax certificates",
-      "Leave, attendance and payroll reports, plus dashboards",
-      "Full procurement flow for a client ERP",
-    ],
-    icons: ["hrms", "accounting", "hrms", "hrms", "purchase"],
-    links: [{ label: "See the full work list", href: profile.links.workList }],
-  },
-  {
     id: "bite",
-    index: "01",
+    index: "04",
     kind: "Full-stack web app",
     title: "Bite — Food Delivery App",
     description:
-      "Food delivery app on Django REST Framework and React, made for Bangladesh.",
-    stack: ["Django", "Django REST Framework", "React", "Vite", "PostgreSQL", "REST API"],
-    contributions: [
-      "REST API with JWT login",
-      "Menus, cart and checkout",
-      "Dashboards for customers, owners and riders",
-    ],
+      "Food delivery app for Bangladesh, with dashboards for customers, owners and riders.",
+    stack: ["Django REST", "React", "PostgreSQL", "JWT"],
     links: [
       { label: "Live site", href: "https://bite-bd.onrender.com/" },
       { label: "Source code", href: "https://github.com/Sharatpsd/Food-Delivery-App-" },
@@ -207,17 +180,12 @@ export const projects: Project[] = [
   },
   {
     id: "dairy",
-    index: "02",
+    index: "05",
     kind: "Full-stack web app",
     title: "Daily Dairy Shop",
     description:
       "Online dairy shop with catalog, cart, orders and its own admin panel.",
-    stack: ["Django", "Python", "Cloudinary", "Google sign-in", "Render"],
-    contributions: [
-      "Catalog, search and cart",
-      "Checkout-to-order workflow",
-      "Custom admin for products and orders",
-    ],
+    stack: ["Django", "Python", "Cloudinary", "Render"],
     links: [
       { label: "Live site", href: "https://dailydairyshop-3.onrender.com/" },
       { label: "Source code", href: "https://github.com/Sharatpsd/DailyDairyShop" },
@@ -225,29 +193,18 @@ export const projects: Project[] = [
   },
   {
     id: "research",
-    index: "03",
+    index: "06",
     kind: "Research · Thesis",
-    title: "Explainable Deep Learning for Eye Disease Classification",
+    title: "Explainable Eye Disease Classification",
     description:
-      "Deep learning that classifies eye diseases and estimates myopia severity from ODIR-5K images.",
-    stack: ["Python", "ResNet50", "Transfer learning", "Grad-CAM", "SHAP"],
-    contributions: [
-      "Several eye diseases from one image",
-      "ResNet50 with a custom output layer",
-      "Explains its decisions with Grad-CAM and SHAP",
-    ],
+      "Classifies eye diseases from fundus images and explains each decision. Mean AUC 0.8066, 84.95% accuracy.",
+    stack: ["Python", "ResNet50", "Grad-CAM", "SHAP"],
     links: [
       { label: "IEEE paper", href: "https://drive.google.com/file/d/1zRsJSd0g26G2rFPZczKIwirbUUbGGWT_/view?usp=sharing" },
       { label: "Source code", href: "https://github.com/Sharatpsd/Explainable-Ocular-Disease-Classification-" },
     ],
   },
 ];
-
-export const research = {
-  auc: 0.8066,
-  accuracy: 84.95,
-  classes: ["Normal", "Diabetes", "Glaucoma", "Cataract", "AMD", "Hypertension", "Myopia", "Other"],
-};
 
 export const education = [
   {

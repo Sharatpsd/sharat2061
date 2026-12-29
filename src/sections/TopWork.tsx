@@ -1,17 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { topWork, type TopWork as Work } from "@/data/content";
+import type { TopWork as Work } from "@/data/content";
 import { odooIcons } from "@/data/odooIcons";
-import { gsap, isFinePointer, prefersReducedMotion, setScrollLocked, PLAY_ONCE } from "@/lib/motion";
+import { gsap, prefersReducedMotion, setScrollLocked } from "@/lib/motion";
 import { Icon } from "@/components/Icon";
 
-type Tab = "deck" | "details";
+export type Tab = "deck" | "details";
 
 const base = (w: Work) => `/work/${w.id}`;
 const slideSrc = (w: Work, n: number) => `${base(w)}/slide-${n}.webp`;
 const pdfSrc = (w: Work) => `${base(w)}/${w.id}.pdf`;
 
-function WorkCard({ w, onOpen }: { w: Work; onOpen: (w: Work, tab: Tab) => void }) {
+export function WorkCard({ w, onOpen }: { w: Work; onOpen: (w: Work, tab: Tab) => void }) {
   return (
     <article className="tw-card" aria-labelledby={`tw-${w.id}`}>
       <span className="tw-glow" aria-hidden="true" />
@@ -33,10 +32,6 @@ function WorkCard({ w, onOpen }: { w: Work; onOpen: (w: Work, tab: Tab) => void 
           {w.title}
         </h4>
         <p className="tw-line">{w.line}</p>
-        <p className="tw-stat">
-          <strong>{w.stat.value}</strong>
-          <span>{w.stat.label}</span>
-        </p>
         <div className="tw-actions">
           <button type="button" className="btn btn-primary btn-small" onClick={() => onOpen(w, "deck")}>
             View deck <Icon name="arrow" size={15} />
@@ -50,7 +45,7 @@ function WorkCard({ w, onOpen }: { w: Work; onOpen: (w: Work, tab: Tab) => void 
   );
 }
 
-function Viewer({ w, tab: initialTab, onClose }: { w: Work; tab: Tab; onClose: () => void }) {
+export function Viewer({ w, tab: initialTab, onClose }: { w: Work; tab: Tab; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>(initialTab);
   const [idx, setIdx] = useState(0);
   const [loaded, setLoaded] = useState(0);
@@ -280,83 +275,6 @@ function Viewer({ w, tab: initialTab, onClose }: { w: Work; tab: Tab; onClose: (
           </div>
         )}
       </div>
-    </div>
-  );
-}
-
-export function TopWork() {
-  const root = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState<{ w: Work; tab: Tab } | null>(null);
-  const close = useCallback(() => setOpen(null), []);
-
-  useEffect(() => {
-    if (prefersReducedMotion() || !root.current) return;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 75%", toggleActions: PLAY_ONCE } });
-      tl.from(".tw-head > *", { autoAlpha: 0, y: 24, duration: 0.9, stagger: 0.08, ease: "power3.out" })
-        .from(
-          ".tw-card",
-          { autoAlpha: 0, y: 60, rotateX: -8, duration: 1.1, stagger: 0.14, ease: "expo.out" },
-          0.15,
-        )
-        .fromTo(
-          ".tw-cover img",
-          { clipPath: "inset(0 0 100% 0)", scale: 1.12 },
-          { clipPath: "inset(0 0 0% 0)", scale: 1, duration: 1.3, stagger: 0.14, ease: "expo.inOut" },
-          0.25,
-        );
-    }, root);
-
-    const cleanups: (() => void)[] = [];
-    if (isFinePointer()) {
-      root.current.querySelectorAll<HTMLElement>(".tw-card").forEach((card) => {
-        const rx = gsap.quickTo(card, "rotationX", { duration: 0.7, ease: "power3.out" });
-        const ry = gsap.quickTo(card, "rotationY", { duration: 0.7, ease: "power3.out" });
-        const move = (e: PointerEvent) => {
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          ry((px - 0.5) * 7);
-          rx((py - 0.5) * -7);
-          card.style.setProperty("--mx", `${px * 100}%`);
-          card.style.setProperty("--my", `${py * 100}%`);
-        };
-        const leave = () => {
-          rx(0);
-          ry(0);
-        };
-        card.addEventListener("pointermove", move);
-        card.addEventListener("pointerleave", leave);
-        cleanups.push(() => {
-          card.removeEventListener("pointermove", move);
-          card.removeEventListener("pointerleave", leave);
-        });
-      });
-    }
-    return () => {
-      cleanups.forEach((c) => c());
-      ctx.revert();
-    };
-  }, []);
-
-  return (
-    <div ref={root} className="tw">
-      <div className="tw-head">
-        <p className="tw-eyebrow">
-          <span className="tw-dot" aria-hidden="true" /> Top production work
-        </p>
-        <h3 className="tw-title">Automation</h3>
-        <p className="tw-sub">
-          The three systems I built that people use every day. Click a card to open the full deck, or{" "}
-          <em>Details</em> for what each one does.
-        </p>
-      </div>
-      <div className="tw-grid">
-        {topWork.map((w) => (
-          <WorkCard key={w.id} w={w} onOpen={(w, tab) => setOpen({ w, tab })} />
-        ))}
-      </div>
-      {open ? createPortal(<Viewer key={open.w.id} w={open.w} tab={open.tab} onClose={close} />, document.body) : null}
     </div>
   );
 }

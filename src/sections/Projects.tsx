@@ -1,176 +1,113 @@
-import { useEffect, useRef } from "react";
-import { projects, research, type Project } from "@/data/content";
-import { gsap, ScrollTrigger, isFinePointer, prefersReducedMotion, PLAY_ONCE } from "@/lib/motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { profile, projects, topWork, type Project, type TopWork } from "@/data/content";
+import { gsap, isFinePointer, prefersReducedMotion, PLAY_ONCE } from "@/lib/motion";
 import { SectionHead } from "@/components/SectionHead";
 import { Icon } from "@/components/Icon";
-import { odooIcons } from "@/data/odooIcons";
-import { Magnetic } from "@/components/Magnetic";
-import { TopWork } from "./TopWork";
-import { BiteVisual, DairyVisual, ErpVisual, ResearchVisual } from "./ProjectVisuals";
+import { Viewer, WorkCard, type Tab } from "./TopWork";
+import bite from "@/assets/img/bite-960.webp";
+import dairy from "@/assets/img/dairy-960.webp";
+import researchCover from "@/assets/img/research-800.webp";
 
-const visuals: Record<string, () => JSX.Element> = {
-  bite: BiteVisual,
-  dairy: DairyVisual,
-  erp: ErpVisual,
-  research: ResearchVisual,
-};
+const covers: Record<string, string> = { bite, dairy, research: researchCover };
 
-function ProjectPanel({ p }: { p: Project }) {
-  const Visual = visuals[p.id];
+function ProjectCard({ p }: { p: Project }) {
+  const [main, ...rest] = p.links;
   return (
-    <article className={`project project-${p.id}`} aria-labelledby={`project-${p.id}-title`}>
-      <div className="project-card">
-        <span className="project-shade" aria-hidden="true" />
-        <div className="project-text">
-          <p className="project-kind">
-            <span className="project-index">{p.index}</span>
-            {p.kind}
-          </p>
-          <h3 className="project-title" id={`project-${p.id}-title`}>
-            {p.title}
-          </h3>
-          <p className="project-desc">{p.description}</p>
-          {p.id === "research" ? (
-            <p className="project-results">
-              Verified results: mean AUC <strong>{research.auc}</strong> · binary accuracy{" "}
-              <strong>{research.accuracy}%</strong>
-            </p>
-          ) : null}
-          <h4 className="project-sub">Key contributions</h4>
-          <ul className="project-points">
-            {p.contributions.map((c, i) => (
-              <li key={c} className={p.icons ? "has-ico" : undefined}>
-                {p.icons ? <img src={odooIcons[p.icons[i]]} alt="" width={22} height={22} /> : null}
-                {c}
-              </li>
-            ))}
-          </ul>
-          <ul className="tags" aria-label="Technology stack">
-            {p.stack.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-          {p.links.length ? (
-            <div className="project-links">
-              {p.links.map((l, i) => (
-                <Magnetic key={l.href} strength={0.25}>
-                  <a
-                    className={`btn ${i === 0 ? "btn-primary" : "btn-ghost"}`}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {l.label}
-                    <Icon name="external" size={16} />
-                    <span className="sr-only"> for {p.title} (opens in a new tab)</span>
-                  </a>
-                </Magnetic>
-              ))}
-            </div>
-          ) : null}
-        </div>
-        <div className="project-visual" data-cursor={p.links[0] ? "Explore" : undefined}>
-          <div className="project-visual-inner">
-            <Visual />
-          </div>
+    <article className={`tw-card tw-card-${p.id}`} aria-labelledby={`tw-${p.id}`}>
+      <span className="tw-glow" aria-hidden="true" />
+      <a className="tw-cover" href={main.href} target="_blank" rel="noopener noreferrer" data-cursor="Explore">
+        <img src={covers[p.id]} alt="" loading="lazy" decoding="async" />
+        <span className="tw-shine" aria-hidden="true" />
+        <span className="tw-cover-cta">
+          {main.label} <Icon name="external" size={15} />
+        </span>
+        <span className="sr-only">
+          {main.label} for {p.title} (opens in a new tab)
+        </span>
+      </a>
+      <div className="tw-body">
+        <p className="tw-meta">
+          <span className="tw-index">{p.index}</span>
+          {p.kind}
+        </p>
+        <h4 className="tw-name" id={`tw-${p.id}`}>
+          {p.title}
+        </h4>
+        <p className="tw-line">{p.description}</p>
+        <ul className="tw-tags" aria-label="Technology stack">
+          {p.stack.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <div className="tw-actions">
+          <a className="btn btn-primary btn-small" href={main.href} target="_blank" rel="noopener noreferrer">
+            {main.label} <Icon name="external" size={15} />
+          </a>
+          {rest.map((l) => (
+            <a key={l.href} className="btn btn-ghost btn-small" href={l.href} target="_blank" rel="noopener noreferrer">
+              {l.label}
+            </a>
+          ))}
         </div>
       </div>
     </article>
   );
 }
 
-const production = projects.filter((p) => p.id === "erp");
-const fullstack = projects.filter((p) => p.id !== "erp");
-
 export function Projects() {
   const root = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState<{ w: TopWork; tab: Tab } | null>(null);
+  const close = useCallback(() => setOpen(null), []);
+  const onOpen = useCallback((w: TopWork, tab: Tab) => setOpen({ w, tab }), []);
 
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      root.current?.classList.add("is-static");
-      return;
-    }
+    if (prefersReducedMotion() || !root.current) return;
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-
-      // Desktop: panels pin and stack; each one recedes as the next slides over it.
-      mm.add("(min-width: 961px)", () => {
-        const panels = gsap.utils.toArray<HTMLElement>(".projects-stack .project");
-        panels.forEach((panel, i) => {
-          const card = panel.querySelector(".project-card")!;
-          const shade = panel.querySelector(".project-shade")!;
-          if (i < panels.length - 1) {
-            gsap
-              .timeline({
-                scrollTrigger: { trigger: panels[i + 1], start: "top bottom", end: "top 12%", scrub: true },
-              })
-              .fromTo(card, { scale: 1 }, { scale: 0.92, ease: "none" }, 0)
-              .fromTo(shade, { opacity: 0 }, { opacity: 0.6, ease: "none" }, 0);
-          }
-        });
-      });
-
-      // Every viewport: content and visuals reveal as each panel arrives.
-      gsap.utils.toArray<HTMLElement>(".project").forEach((panel) => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: panel, start: "top 70%", toggleActions: PLAY_ONCE } });
-        tl.from(panel.querySelectorAll(".project-text > *"), { autoAlpha: 0, y: 30, duration: 1, stagger: 0.06 })
-          .fromTo(
-            panel.querySelector(".project-visual-inner"),
-            { clipPath: "inset(10% 10% 10% 10% round 10px)", scale: 1.06 },
-            { clipPath: "inset(0% 0% 0% 0% round 10px)", scale: 1, duration: 1.6, ease: "expo.inOut" },
-            0,
-          )
-          .add(() => panel.classList.add("is-in"), 0.6);
-      });
-
-      // Bite screenshot scrolls inside its browser frame.
-      gsap.fromTo(
-        ".bite-shot",
-        { yPercent: 0 },
-        { yPercent: -5, ease: "none", scrollTrigger: { trigger: ".project-bite", start: "top bottom", end: "bottom top", scrub: true } },
-      );
-
-      // Research numbers count up.
-      gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
-        const end = parseFloat(el.dataset.count!);
-        const dec = parseInt(el.dataset.decimals || "0", 10);
-        const suffix = el.dataset.suffix || "";
-        const o = { v: 0 };
-        gsap.to(o, {
-          v: end,
-          duration: 2,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 85%", toggleActions: PLAY_ONCE },
-          onUpdate: () => (el.textContent = o.v.toFixed(dec) + suffix),
-        });
+      gsap.utils.toArray<HTMLElement>(".tw-row").forEach((row) => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 80%", toggleActions: PLAY_ONCE } });
+        tl.from(row.querySelectorAll(".tw-card"), {
+          autoAlpha: 0,
+          y: 50,
+          rotateX: -8,
+          duration: 1,
+          stagger: 0.12,
+          ease: "expo.out",
+        }).fromTo(
+          row.querySelectorAll(".tw-cover img"),
+          { clipPath: "inset(0 0 100% 0)", scale: 1.12 },
+          { clipPath: "inset(0 0 0% 0)", scale: 1, duration: 1.2, stagger: 0.12, ease: "expo.inOut" },
+          0.1,
+        );
       });
     }, root);
 
-    // Pointer tilt on visuals (desktop only).
     const cleanups: (() => void)[] = [];
     if (isFinePointer()) {
-      root.current!.querySelectorAll<HTMLElement>(".project-visual").forEach((el) => {
-        const inner = el.querySelector<HTMLElement>(".project-visual-inner")!;
-        const rx = gsap.quickTo(inner, "rotationX", { duration: 0.8, ease: "power3.out" });
-        const ry = gsap.quickTo(inner, "rotationY", { duration: 0.8, ease: "power3.out" });
+      root.current.querySelectorAll<HTMLElement>(".tw-card").forEach((card) => {
+        const rx = gsap.quickTo(card, "rotationX", { duration: 0.7, ease: "power3.out" });
+        const ry = gsap.quickTo(card, "rotationY", { duration: 0.7, ease: "power3.out" });
         const move = (e: PointerEvent) => {
-          const r = el.getBoundingClientRect();
-          ry(((e.clientX - r.left) / r.width - 0.5) * 6);
-          rx(((e.clientY - r.top) / r.height - 0.5) * -6);
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          ry((px - 0.5) * 6);
+          rx((py - 0.5) * -6);
+          card.style.setProperty("--mx", `${px * 100}%`);
+          card.style.setProperty("--my", `${py * 100}%`);
         };
         const leave = () => {
           rx(0);
           ry(0);
         };
-        el.addEventListener("pointermove", move);
-        el.addEventListener("pointerleave", leave);
+        card.addEventListener("pointermove", move);
+        card.addEventListener("pointerleave", leave);
         cleanups.push(() => {
-          el.removeEventListener("pointermove", move);
-          el.removeEventListener("pointerleave", leave);
+          card.removeEventListener("pointermove", move);
+          card.removeEventListener("pointerleave", leave);
         });
       });
     }
-    ScrollTrigger.refresh();
     return () => {
       cleanups.forEach((c) => c());
       ctx.revert();
@@ -178,22 +115,37 @@ export function Projects() {
   }, []);
 
   return (
-    <section ref={root} className="section projects" id="work" aria-labelledby="work-title">
+    <section ref={root} className="section work" id="work" aria-labelledby="work-title">
       <div className="container">
-        <SectionHead index="04" label="In production" id="work-title" title="Production work list." align="center" />
-        <TopWork />
-        <div className="project-prod">
-          {production.map((p) => (
-            <ProjectPanel key={p.id} p={p} />
-          ))}
+        <SectionHead index="04" label="Work" id="work-title" title="Production work list." align="center" />
+
+        <div className="tw-row">
+          <h3 className="tw-rowhead">
+            <span className="tw-dot" aria-hidden="true" /> Automation
+          </h3>
+          <div className="tw-grid">
+            {topWork.map((w) => (
+              <WorkCard key={w.id} w={w} onOpen={onOpen} />
+            ))}
+          </div>
+          <div className="tw-more">
+            <a className="btn btn-primary" href={profile.links.workList} target="_blank" rel="noopener noreferrer">
+              See the full work list <Icon name="external" size={16} />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
-        <SectionHead index="05" label="Full-stack projects" id="fullstack-title" title="Apps I built end to end." align="center" />
+
+        <div className="tw-row">
+          <h3 className="tw-rowhead">Full-stack projects</h3>
+          <div className="tw-grid">
+            {projects.map((p) => (
+              <ProjectCard key={p.id} p={p} />
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="projects-stack container">
-        {fullstack.map((p) => (
-          <ProjectPanel key={p.id} p={p} />
-        ))}
-      </div>
+      {open ? createPortal(<Viewer key={open.w.id} w={open.w} tab={open.tab} onClose={close} />, document.body) : null}
     </section>
   );
 }
