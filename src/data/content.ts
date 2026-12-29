@@ -293,3 +293,81 @@ export const journey = [
   { when: "Jul 2026", role: "ERP Developer", where: "Odoo", level: 3 },
   { when: "Oct 2026", role: "Junior Software Engineer", where: "ERP, whole company", level: 4, now: true },
 ] as const;
+
+/** Top production automation, shown as decks above the ERP panel. All slides use demo data. */
+export type TopWork = {
+  id: string;
+  index: string;
+  area: string;
+  icon: "hrms" | "accounting";
+  title: string;
+  line: string;
+  stat: { value: string; label: string };
+  slides: number;
+  points: string[];
+  stack: string[];
+};
+
+export const topWork: TopWork[] = [
+  {
+    id: "final-settlement",
+    index: "01",
+    area: "HR automation",
+    icon: "hrms",
+    title: "Final settlement",
+    line: "From a leaver's exit to a closed, signed and paid case in one flow. Excel is gone.",
+    stat: { value: "20 → 2", label: "minutes per settlement" },
+    slides: 7,
+    points: [
+      "Clearance, payroll check and calculation run in one flow",
+      "Every amount on the bill shows the formula behind it",
+      "Bill is generated automatically, as PDF or Excel",
+      "Five people e-sign in order, and each signature lands on the bill",
+      "Batch review: many bills approved in one click",
+      "Case closes itself once finance posts the payment",
+      "Live dashboard for every case, company and approval stage",
+    ],
+    stack: ["Odoo 19", "Python", "OWL", "QWeb PDF", "PostgreSQL"],
+  },
+  {
+    id: "onboarding-offboarding",
+    index: "02",
+    area: "HR automation",
+    icon: "hrms",
+    title: "Onboarding & offboarding",
+    line: "Joining to leaving as one connected employee lifecycle, with clearance and HR letters.",
+    stat: { value: "15", label: "HR letters, auto-filled" },
+    slides: 6,
+    points: [
+      "Joining request with tasks for HR, Admin and IT, in order",
+      "Joining documents built as PDFs in the background, so saving stays fast",
+      "Laptop, mobile and SIM handover tracked until done",
+      "One worklist for everyone leaving, by period, company and department",
+      "Notice date fills itself from the approved resignation and policy",
+      "Four departments clear their own items; the last signature completes it",
+      "Finance recoveries flow straight into the final settlement",
+      "15 letters from offer to experience letter, e-signed or printed",
+    ],
+    stack: ["Odoo 19", "Python", "OWL", "Queue jobs", "E-sign"],
+  },
+  {
+    id: "cheque-management",
+    index: "03",
+    area: "Finance automation",
+    icon: "accounting",
+    title: "Cheque management",
+    line: "Every cheque tracked from the book to the printed leaf, printed on the bank's own cheque.",
+    stat: { value: "0.1 mm", label: "print positioning" },
+    slides: 6,
+    points: [
+      "Add cheque books by number range, one row per book",
+      "Printed leading zeros kept, overlapping numbers rejected",
+      "Every book shows total, issued, available and cancelled",
+      "Register with one row per cheque, linked to its payment and journal entry",
+      "Preview any cheque before printing",
+      "Print designer: every field positioned in millimetres, amount in words fills itself",
+      "Alignment test on plain paper first; bank printing unlocks only after it matches",
+    ],
+    stack: ["Odoo 19", "Python", "Accounting", "QWeb PDF", "PostgreSQL"],
+  },
+];

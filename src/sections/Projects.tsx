@@ -5,6 +5,7 @@ import { SectionHead } from "@/components/SectionHead";
 import { Icon } from "@/components/Icon";
 import { odooIcons } from "@/data/odooIcons";
 import { Magnetic } from "@/components/Magnetic";
+import { TopWork } from "./TopWork";
 import { BiteVisual, DairyVisual, ErpVisual, ResearchVisual } from "./ProjectVisuals";
 
 const visuals: Record<string, () => JSX.Element> = {
@@ -180,6 +181,7 @@ export function Projects() {
     <section ref={root} className="section projects" id="work" aria-labelledby="work-title">
       <div className="container">
         <SectionHead index="04" label="In production" id="work-title" title="Production work list." align="center" />
+        <TopWork />
         <div className="project-prod">
           {production.map((p) => (
             <ProjectPanel key={p.id} p={p} />
