@@ -2,7 +2,7 @@ import { gsap, ScrollTrigger, prefersReducedMotion, PLAY_ONCE } from "./motion";
 
 /**
  * Declarative scroll reveals, applied once to the whole page:
- *  .reveal          fade and rise in, batched for natural staggering
+ *  .reveal          drop in from above and land, batched for natural staggering
  *  .reveal-split    word-by-word masked rise (use with <SplitText by="words">)
  *  .reveal-img      clip-path unmask with the inner image settling from a zoom
  *  .scrub-words     words brighten as the paragraph scrolls through the viewport
@@ -13,8 +13,9 @@ export function initReveals(scope: HTMLElement) {
   if (prefersReducedMotion()) return () => {};
 
   const ctx = gsap.context(() => {
-    gsap.set(".reveal", { autoAlpha: 0, y: 40 });
-    const show = (els: Element[]) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.09, overwrite: true });
+    gsap.set(".reveal", { autoAlpha: 0, y: -40 });
+    const show = (els: Element[]) =>
+      gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1, ease: "back.out(1.6)", overwrite: true });
     ScrollTrigger.batch(".reveal", { start: "top 88%", onEnter: show, onLeave: show, onEnterBack: show });
 
     gsap.utils.toArray<HTMLElement>(".reveal-split").forEach((el) => {

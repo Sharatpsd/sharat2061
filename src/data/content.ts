@@ -28,17 +28,8 @@ export const nav = [
 ] as const;
 
 export const about = {
-  statement: "Give me a problem. I'll find a way to ship it.",
-  paragraphs: [
-    "Software engineer from Dhaka. My day job is Odoo ERP: HR for a whole company, plus accounting, sales and purchase, with real people relying on it daily.",
-    "I started with Python and Django. ERP taught me to be careful: when it breaks, somebody's salary is wrong.",
-    "Not ERP-only. If it needs a web app, an API or a dashboard, I build it. I use AI coding agents to move faster, and read every line before it ships.",
-  ],
-  principles: [
-    { title: "Understand first", body: "Talk to the people who use it before writing code." },
-    { title: "Keep it simple", body: "Clear data, clear logic, easy to change." },
-    { title: "Build to last", body: "Still working well long after launch." },
-  ],
+  title: "Software engineer from Dhaka.",
+  bio: "I'm a software developer who mostly works with Odoo ERP. Python is my comfort zone, and Django is where my backend journey began. I like building software people actually use and solving real-world problems, and I keep exploring new tech along the way. Still learning, still growing, still chasing bugs.",
 };
 
 export const erp = {
@@ -229,19 +220,6 @@ export const education = [
 
 // Clearer one-line descriptions (from each repo's README) where the GitHub
 // description is missing or informal. Others use GitHub's own description.
-export const repoNotes: Record<string, string> = {
-  "Food-Delivery-App-":
-    "Bite — full-stack food delivery platform with Django REST Framework, React, JWT authentication and role-based dashboards.",
-};
-
-// Repositories highlighted in the development activity section.
-export const featuredRepos = [
-  "Food-Delivery-App-",
-  "Explainable-Ocular-Disease-Classification-",
-  "django-realtime-chat-api",
-  "DailyDairyShop",
-  "chai-order-system",
-];
 
 // Career path shown as a rising chart: short labels only.
 export const journey = [

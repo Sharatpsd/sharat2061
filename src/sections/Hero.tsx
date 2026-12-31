@@ -27,7 +27,8 @@ export function Hero({ ready }: { ready: boolean }) {
     if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap.set(".hero .split-char", { yPercent: 115 });
-      gsap.set(".hero-reveal", { autoAlpha: 0, y: 24 });
+      gsap.set(".hero-reveal", { autoAlpha: 0, y: -24 });
+      gsap.set(".hero-ctas .btn", { autoAlpha: 0, y: -70 });
       gsap.set(".hero-photo", { autoAlpha: 0, scale: 1.12 });
     }, root);
     return () => ctx.revert();
@@ -39,7 +40,8 @@ export function Hero({ ready }: { ready: boolean }) {
       const tl = gsap.timeline({ delay: 0.05 });
       tl.to(".hero-photo", { autoAlpha: 1, scale: 1, duration: 2.2, ease: "expo.out" }, 0)
         .to(".hero-name .split-char", { yPercent: 0, duration: 1.4, stagger: 0.028 }, 0.15)
-        .to(".hero-reveal", { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.55);
+        .to(".hero-reveal", { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.55)
+        .to(".hero-ctas .btn", { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.14, ease: "bounce.out" }, 0.8);
 
       // Scroll-out: text drifts up and fades, the photo sinks slowly behind it.
       gsap.to(".hero-inner", {

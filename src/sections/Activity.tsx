@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import github from "@/data/github.json";
-import { featuredRepos, repoNotes } from "@/data/content";
 import { gsap, prefersReducedMotion, PLAY_ONCE } from "@/lib/motion";
 import { SectionHead } from "@/components/SectionHead";
 import { Icon } from "@/components/Icon";
@@ -35,12 +34,7 @@ export function Activity() {
   const weeks = useWeeks(days);
   const [hover, setHover] = useState<Day | null>(null);
 
-  const repos = featuredRepos
-    .map((name) => github.repos.find((r) => r.name === name))
-    .filter((r): r is (typeof github.repos)[number] => !!r);
-
   const langs = Object.entries(github.languages as Record<string, number>).sort((a, b) => b[1] - a[1]);
-  const langTotal = langs.reduce((s, [, v]) => s + v, 0);
   const updated = fmtDay.format(new Date(github.fetchedAt));
   const W = weeks.length * (CELL + GAP);
   const H = 7 * (CELL + GAP) + 18;
@@ -70,13 +64,6 @@ export function Activity() {
         ease: "power2.out",
         scrollTrigger: { trigger: ".heatmap", start: "top 85%", toggleActions: PLAY_ONCE },
       });
-      gsap.from(".lang-bar i", {
-        scaleX: 0,
-        duration: 1.4,
-        stagger: 0.06,
-        transformOrigin: "left center",
-        scrollTrigger: { trigger: ".lang-bar", start: "top 90%", toggleActions: PLAY_ONCE },
-      });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -92,6 +79,12 @@ export function Activity() {
           align="right"
           lede={`Live from my public profile. Updated ${updated}.`}
         />
+        <div className="activity-cta reveal">
+          <a className="btn btn-ghost" href={github.profileUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="github" size={18} /> View GitHub profile <Icon name="external" size={15} />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
 
         <div className="activity-stats">
           <div className="stat reveal">
@@ -158,51 +151,6 @@ export function Activity() {
           </figcaption>
         </figure>
 
-        <div className="activity-grid">
-          <ul className="repo-list" aria-label="Selected repositories">
-            {repos.map((r) => (
-              <li key={r.name} className="reveal">
-                <a href={r.url} target="_blank" rel="noopener noreferrer" className="repo" data-cursor="Open">
-                  <span className="repo-name">
-                    {r.name.replace(/-+$/, "").replace(/-/g, " ")}
-                    <Icon name="external" size={15} />
-                  </span>
-                  {repoNotes[r.name] ?? r.description ? (
-                    <span className="repo-desc">{repoNotes[r.name] ?? r.description}</span>
-                  ) : null}
-                  <span className="repo-meta">
-                    {r.language ? <span>{r.language}</span> : null}
-                    <span>Updated {fmtDay.format(new Date(r.pushedAt))}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="langs reveal">
-            <h3 className="langs-title">Languages across public repositories</h3>
-            <div className="lang-bar" aria-hidden="true">
-              {langs.map(([l, v], i) => (
-                <i key={l} className={`lang-c${i}`} style={{ width: `${(v / langTotal) * 100}%` }} />
-              ))}
-            </div>
-            <ul className="lang-legend">
-              {langs.map(([l, v], i) => (
-                <li key={l}>
-                  <i className={`lang-c${i}`} aria-hidden="true" />
-                  {l}
-                  <span className="muted">
-                    {v} {v === 1 ? "repo" : "repos"}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <a className="btn btn-ghost" href={github.profileUrl} target="_blank" rel="noopener noreferrer">
-              <Icon name="github" />
-              View GitHub profile
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -66,18 +66,19 @@ export function Projects() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>(".tw-row").forEach((row) => {
         const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 80%", toggleActions: PLAY_ONCE } });
-        tl.from(row.querySelectorAll(".tw-card"), {
-          autoAlpha: 0,
-          y: 50,
-          rotateX: -8,
-          duration: 1,
-          stagger: 0.12,
-          ease: "expo.out",
-        }).fromTo(
+        // Cards drop in one after another and land with a small bounce.
+        tl.from(row.querySelectorAll(".tw-rowhead"), { autoAlpha: 0, y: -30, duration: 0.7, ease: "power3.out" })
+          .from(
+            row.querySelectorAll(".tw-card"),
+            { autoAlpha: 0, y: -120, rotate: -2, duration: 1.15, stagger: 0.18, ease: "back.out(1.5)" },
+            0.1,
+          )
+          .from(row.querySelectorAll(".tw-more"), { autoAlpha: 0, y: -30, duration: 0.8, ease: "back.out(2)" }, 0.7)
+          .fromTo(
           row.querySelectorAll(".tw-cover img"),
           { clipPath: "inset(0 0 100% 0)", scale: 1.12 },
-          { clipPath: "inset(0 0 0% 0)", scale: 1, duration: 1.2, stagger: 0.12, ease: "expo.inOut" },
-          0.1,
+          { clipPath: "inset(0 0 0% 0)", scale: 1, duration: 1.2, stagger: 0.18, ease: "expo.inOut" },
+          0.25,
         );
       });
     }, root);
